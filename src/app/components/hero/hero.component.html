@@ -36,8 +36,8 @@
       {{ 'hero.copy' | transloco }}
     </p>
     <div class="hero-actions">
-      <a class="button primary" href="#quote">{{ 'hero.primaryCta' | transloco }}</a>
-      <a class="button secondary" href="#products">{{ 'hero.secondaryCta' | transloco }}</a>
+      <a class="button primary" [routerLink]="[]" fragment="quote">{{ 'hero.primaryCta' | transloco }}</a>
+      <a class="button secondary" [routerLink]="[]" fragment="products">{{ 'hero.secondaryCta' | transloco }}</a>
     </div>
     <dl class="hero-metrics" [attr.aria-label]="'hero.metricsAria' | transloco">
       @for (metric of metrics; track metric.labelKey) {

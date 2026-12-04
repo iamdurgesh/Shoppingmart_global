@@ -1,5 +1,5 @@
 <header class="site-header" [class.is-scrolled]="isScrolled" [class.is-open]="isMenuOpen">
-  <a class="brand" routerLink="/" [attr.aria-label]="'nav.homeAria' | transloco" (click)="closeMenu()">
+  <a class="brand" [routerLink]="'/' | localizedPath" [attr.aria-label]="'nav.homeAria' | transloco" (click)="closeMenu()">
     <app-brand-logo [background]="isScrolled || isMenuOpen ? 'light' : 'dark'" />
   </a>
 
@@ -19,7 +19,7 @@
   <nav class="site-nav" id="site-nav" [class.is-open]="isMenuOpen">
     @for (item of navItems; track item.labelKey) {
       <a
-        [routerLink]="item.routerLink"
+        [routerLink]="item.routerLink | localizedPath"
         [fragment]="item.fragment"
         routerLinkActive="is-active"
         [routerLinkActiveOptions]="{ exact: item.routerLink === '/compliance' }"
@@ -32,7 +32,6 @@
       <button
         class="language-select-trigger"
         type="button"
-        aria-haspopup="listbox"
         [attr.aria-expanded]="isLanguageMenuOpen"
         aria-controls="language-menu"
         [attr.aria-label]="'language.label' | transloco"
@@ -43,19 +42,22 @@
         <span class="language-chevron"></span>
       </button>
 
-      <div class="language-menu" id="language-menu" role="listbox" [attr.aria-label]="'language.label' | transloco">
+      <div class="language-menu" id="language-menu" [attr.aria-label]="'language.label' | transloco">
         @for (language of languages; track language.code) {
-          <button
+          <a
             class="language-option"
-            type="button"
-            role="option"
             [class.is-active]="activeLanguage() === language.code"
-            [attr.aria-selected]="activeLanguage() === language.code"
-            (click)="selectLanguage(language.code)"
+            [attr.aria-current]="activeLanguage() === language.code ? 'page' : null"
+            [routerLink]="languagePath(language.code)"
+            queryParamsHandling="preserve"
+            [preserveFragment]="true"
+            [attr.hreflang]="language.code"
+            [attr.lang]="language.code"
+            (click)="closeMenu()"
           >
             <span class="language-flag">{{ language.flag }}</span>
             <span class="language-code">{{ language.shortLabel }}</span>
-          </button>
+          </a>
         }
       </div>
     </div>

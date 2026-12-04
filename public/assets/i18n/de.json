@@ -1,6 +1,6 @@
 {
   "common": {
-    "brandAlt": "Shoppingmart Exports"
+    "brandAlt": "Shoppingmart Global"
   },
   "language": {
     "label": "Sprache",
@@ -10,28 +10,40 @@
   },
   "meta": {
     "home": {
-      "title": "Shoppingmart Exports | Globale Beschaffungsplattform",
-      "description": "Shoppingmart Exports unterstützt Käufer bei der Beschaffung indischer Produkte mit dokumentierten Exportabläufen, Qualitätsprüfungen und Versandkoordination."
+      "title": "Produktbeschaffung aus Indien | Shoppingmart Global",
+      "description": "Beschaffen Sie Konsumgüter, Lebensmittel, Textilien und Wohnprodukte aus Indien mit Lieferantenkoordination, Qualitätskontrollen und Exportvorbereitung."
     },
     "compliance": {
-      "title": "Compliance | Shoppingmart Exports",
-      "description": "Compliance-orientierte Exportbereitschaft für die Beschaffung von Indien nach Europa, einschließlich DSGVO, Ursprungsnachweisen, Zolldokumenten und EU-Produktanforderungen."
+      "title": "Exportvorbereitung: Indien nach Europa | Shoppingmart Global",
+      "description": "Unser Ansatz für Ursprungsnachweise, Zollunterlagen, Produktanforderungen und Exportvorbereitung bei der Beschaffung aus Indien nach Europa."
     },
     "contact": {
-      "title": "Kontakt | Shoppingmart Exports",
-      "description": "Kontaktieren Sie Shoppingmart Exports für Angebotsanfragen, Käuferanfragen, Lieferantenkoordination und Versandnachverfolgung."
+      "title": "Kontakt zur Indien-Beschaffung | Shoppingmart Global",
+      "description": "Fragen Sie Beschaffungsunterstützung aus Indien an. Senden Sie Produktspezifikationen, Menge, Zielland und Zeitplan an unser Vertriebsteam."
     },
     "customSourcing": {
-      "title": "Individuelle Beschaffung | Shoppingmart Exports",
-      "description": "Individuelle Beschaffung aus Indien für Traumhäuser, gemischte Produktsendungen, Wohnaccessoires, Fliesen, modulare Küchen, Tempel und exportbereite Lieferplanung."
+      "title": "Wohnprodukte aus Indien beschaffen | Shoppingmart Global",
+      "description": "Planen Sie die Beschaffung von Fliesen, Küchen, Türen und Dekoration aus Indien mit Lieferantenkoordination, Verpackung und Versandvorbereitung."
     },
     "privacyPolicy": {
-      "title": "Datenschutzerklärung | Shoppingmart Exports",
-      "description": "Datenschutzinformationen zur Website von Shoppingmart Exports, Browserspeicherung sowie Kontaktaufnahme per E-Mail und WhatsApp."
+      "title": "Datenschutzerklärung | Shoppingmart Global",
+      "description": "Datenschutzinformationen zur Website von Shoppingmart Global, Browserspeicherung sowie Kontaktaufnahme per E-Mail und WhatsApp."
+    },
+    "faq": {
+      "title": "Beschaffung aus Indien: Fragen | Shoppingmart Global",
+      "description": "Antworten zu Produktbeschaffung, Angebotsanfragen, Wohnprojekten, Versandoptionen und Exportvorbereitung mit Shoppingmart Global."
+    },
+    "sitemap": {
+      "title": "Seitenübersicht und Beschaffungsinfos | Shoppingmart Global",
+      "description": "Entdecken Sie Leistungen, häufige Fragen, Exportvorbereitung und Kontaktinformationen auf Englisch, Deutsch und Französisch."
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden | Shoppingmart Global",
+      "description": "Finden Sie Beschaffungsleistungen, Informationen für Einkäufer und Kontaktdaten auf der Website von Shoppingmart Global."
     }
   },
   "nav": {
-    "homeAria": "Startseite von Shoppingmart Exports",
+    "homeAria": "Startseite von Shoppingmart Global",
     "open": "Navigation öffnen",
     "products": "Produkte",
     "customSourcing": "Individuelle Beschaffung",
@@ -43,8 +55,8 @@
   "hero": {
     "videoUnsupported": "Ihr Browser unterstützt das Video-Tag nicht.",
     "eyebrow": "Globaler Handel, vereinfacht",
-    "title": "Globale Beschaffung. Klar gesteuert.",
-    "copy": "Produkte, Dokumente und Logistik werden transparent koordiniert.",
+    "title": "Produkte aus Indien beschaffen. Klar koordiniert.",
+    "copy": "Verbinden Sie Produktsuche, Lieferantenkoordination, Qualitätskontrollen und Exportvorbereitung in einer Beschaffungsanfrage.",
     "primaryCta": "Anfrage starten",
     "secondaryCta": "Kategorien ansehen",
     "metricsAria": "Highlights des Exportservices",
@@ -66,7 +78,7 @@
   "intro": {
     "kicker": "Handel für wiederkehrende Käufer",
     "title": "Produkte mit weniger Übergaben und saubereren Exportunterlagen beschaffen.",
-    "copy": "Shoppingmart Exports verbindet Produktsuche, Lieferantenkoordination, Qualitätskontrollen, Verpackung und Versandbereitschaft zu einem transparenten Ablauf für internationale Käufer."
+    "copy": "Shoppingmart Global verbindet Produktsuche, Lieferantenkoordination, Qualitätskontrollen, Verpackung und Versandbereitschaft zu einem transparenten Ablauf für internationale Käufer."
   },
   "products": {
     "kicker": "Exportkategorien",
@@ -220,6 +232,7 @@
       "privacy": "Bitte bestätigen Sie die gewünschte Angebotsbearbeitung und die Kenntnisnahme der Datenschutzerklärung.",
       "email": "Geben Sie eine gültige geschäftliche E-Mail-Adresse ein.",
       "minlength": "Verwenden Sie mindestens {{ requiredLength }} Zeichen.",
+      "maxlength": "Verwenden Sie höchstens {{requiredLength}} Zeichen.",
       "review": "Bitte prüfen Sie dieses Feld.",
       "submitFailed": "Ihre Anfrage konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt."
     }
@@ -228,8 +241,8 @@
     "copy": "Globale Beschaffungsplattform für exportbereite Produktversorgung.",
     "contact": "Kontakt",
     "follow": "Folgen Sie uns",
-    "linkedin": "Shoppingmart Exports auf LinkedIn besuchen (öffnet in einem neuen Tab)",
-    "whatsapp": "WhatsApp-Chat mit Shoppingmart Exports starten (öffnet in einem neuen Tab)",
+    "linkedin": "Shoppingmart Global auf LinkedIn besuchen (öffnet in einem neuen Tab)",
+    "whatsapp": "WhatsApp-Chat mit Shoppingmart Global starten (öffnet in einem neuen Tab)",
     "rights": "Alle Rechte vorbehalten.",
     "backToTop": "Nach oben",
     "legalNavigation": "Rechtliche Informationen",
@@ -239,10 +252,10 @@
     "kicker": "Informationen zum Datenschutz",
     "title": "Datenschutzerklärung",
     "version": "Aktuelle Fassung",
-    "introduction": "Diese Datenschutzerklärung informiert über die Verarbeitung personenbezogener Daten im Zusammenhang mit der Website von Shoppingmart Exports. Sie gilt für den Websiteaufruf, im Browser gespeicherte Informationen, Geschäftsanfragen sowie die per E-Mail oder WhatsApp eingeleitete Kommunikation.",
+    "introduction": "Diese Datenschutzerklärung informiert über die Verarbeitung personenbezogener Daten im Zusammenhang mit der Website von Shoppingmart Global. Sie gilt für den Websiteaufruf, im Browser gespeicherte Informationen, Geschäftsanfragen sowie die per E-Mail oder WhatsApp eingeleitete Kommunikation.",
     "controller": {
       "title": "Verantwortlicher und Kontakt",
-      "copy": "Shoppingmart Exports bestimmt die Zwecke und Mittel der hier beschriebenen Verarbeitung und ist Verantwortlicher im Sinne von Art. 4 Nr. 7 DSGVO. Datenschutzanfragen und Anträge zur Ausübung von Betroffenenrechten können gerichtet werden an:"
+      "copy": "Shoppingmart Global bestimmt die Zwecke und Mittel der hier beschriebenen Verarbeitung und ist Verantwortlicher im Sinne von Art. 4 Nr. 7 DSGVO. Datenschutzanfragen und Anträge zur Ausübung von Betroffenenrechten können gerichtet werden an:"
     },
     "scope": {
       "title": "Geltungsbereich",
@@ -256,15 +269,15 @@
     "storage": {
       "title": "Lokale Speicherung im Browser",
       "copy": "Die Website verwendet die Local-Storage-Funktion des Browsers. Informationen werden auf dem Endgerät des Besuchers gespeichert und können bei späteren Besuchen ausgelesen werden.",
-      "language": "Spracheinstellung: Die gewählte Website-Sprache wird zur Beibehaltung der Auswahl gespeichert.",
+      "language": "Website-Sprache: Die ausgewählte Sprache wird durch die Seiten-URL bestimmt. Die Website speichert keine neue Spracheinstellung im Local Storage. Einstellungen einer früheren Version können bis zum Löschen der Website-Daten erhalten bleiben.",
       "enquiry": "Angebotsformular: Formulareingaben – einschließlich Name, E-Mail-Adresse, Unternehmen, Kontaktdaten, Markt, Kategorie, Sendungsvolumen, Nachricht und Bestätigungsstatus – können lokal gespeichert werden, um den Entwurf und dessen Bearbeitungsstatus beizubehalten. Der gespeicherte Datensatz kann außerdem Anfragekennung und Browsersprache enthalten.",
       "control": "Der Besucher kann die Informationen über die Browserfunktionen zum Löschen von Website-Daten entfernen. Die Verarbeitung dient der angeforderten Formularfunktion und der Vorbereitung einer möglichen Geschäftsanfrage gemäß Art. 6 Abs. 1 lit. b DSGVO."
     },
     "quotationProcessing": {
       "title": "Verarbeitung des Angebotsformulars",
-      "data": "Beim Absenden des Angebotsformulars werden der eingegebene Name, die E-Mail-Adresse, das Unternehmen, bevorzugte Kontaktdaten, Zielmarkt, Produktkategorie, Sendungsgröße, Nachricht, Website-Sprache, die gewünschte Angebotsbearbeitung und die Kenntnisnahme des Datenschutzhinweises an Shoppingmart Exports übermittelt.",
+      "data": "Beim Absenden des Angebotsformulars werden der eingegebene Name, die E-Mail-Adresse, das Unternehmen, bevorzugte Kontaktdaten, Zielmarkt, Produktkategorie, Sendungsgröße, Nachricht, Website-Sprache, die gewünschte Angebotsbearbeitung und die Kenntnisnahme des Datenschutzhinweises an Shoppingmart Global übermittelt.",
       "purpose": "Die Daten werden zur Prüfung und Beantwortung der Anfrage, zur Angebotserstellung und für angeforderte vorvertragliche Maßnahmen gemäß Art. 6 Abs. 1 lit. b DSGVO verarbeitet. Missbrauchsabwehr und Dienstsicherheit beruhen auf den berechtigten Interessen gemäß Art. 6 Abs. 1 lit. f DSGVO.",
-      "recipients": "Cloudflare stellt als Auftragsverarbeiter Website-Auslieferung, Worker-Ausführung und D1-Datenbankspeicherung bereit. Resend, betrieben von Plus Five Five, Inc., verarbeitet den Versand der Benachrichtigungs-E-Mail. Das vorgesehene Vertriebspostfach von Shoppingmart Exports und befugte Vertriebsmitarbeiter erhalten die Anfrage zur Bearbeitung.",
+      "recipients": "Cloudflare stellt als Auftragsverarbeiter Website-Auslieferung, Worker-Ausführung und D1-Datenbankspeicherung bereit. Resend, betrieben von Plus Five Five, Inc., verarbeitet den Versand der Benachrichtigungs-E-Mail. Das vorgesehene Vertriebspostfach von Shoppingmart Global und befugte Vertriebsmitarbeiter erhalten die Anfrage zur Bearbeitung.",
       "transfers": "Diese Anbieter können personenbezogene Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten. Soweit erforderlich, werden Übermittlungen durch einen Angemessenheitsbeschluss oder geeignete Garantien, insbesondere die Standardvertragsklauseln der Europäischen Kommission, im Rahmen des jeweiligen Auftragsverarbeitungsvertrags geschützt.",
       "retention": "Angebotsanfragen in D1 und Benachrichtigungskopien im vorgesehenen Geschäftspostfach werden höchstens 12 Monate gespeichert. Wird eine Anfrage Bestandteil eines Vertrags oder Geschäftsdatensatzes, können für die Geschäftsbeziehung, gesetzliche Aufbewahrungspflichten oder Rechtsansprüche erforderliche Daten für die jeweils längere Frist gespeichert werden. Resend gibt für E-Mail-Daten in Standardtarifen eine Speicherdauer von 30 Tagen an; individuell konfigurierte Enterprise-Fristen können abweichen.",
       "deletion": "Abgelaufene Anfragen, die in der Angebotswarteschlange verbleiben, werden automatisch gelöscht. Eine frühere Löschung kann über den Kontakt in Abschnitt 1 verlangt werden; gesetzliche Aufbewahrungspflichten und andere rechtmäßige Ausnahmen bleiben vorbehalten. Relevante Kopien werden bei einem berechtigten Löschantrag einbezogen."
@@ -276,8 +289,8 @@
     },
     "whatsapp": {
       "title": "Kommunikation über WhatsApp",
-      "activation": "Die Website enthält einen Link zu einem WhatsApp-Chat mit Shoppingmart Exports. Es werden weder ein WhatsApp-SDK noch Tracking-Pixel oder eingebettete Social-Media-Inhalte geladen. Eine Verbindung zu WhatsApp wird erst nach Aktivierung des Links hergestellt.",
-      "data": "Bei Aktivierung kann WhatsApp technische Verbindungs- und Kontodaten nach eigenen Bedingungen verarbeiten. Sendet der Besucher eine Nachricht, verarbeitet Shoppingmart Exports Telefonnummer, freigegebene Profilinformationen, Nachrichteninhalte, Anlagen und Kommunikationsmetadaten zur Bearbeitung der Anfrage.",
+      "activation": "Die Website enthält einen Link zu einem WhatsApp-Chat mit Shoppingmart Global. Es werden weder ein WhatsApp-SDK noch Tracking-Pixel oder eingebettete Social-Media-Inhalte geladen. Eine Verbindung zu WhatsApp wird erst nach Aktivierung des Links hergestellt.",
+      "data": "Bei Aktivierung kann WhatsApp technische Verbindungs- und Kontodaten nach eigenen Bedingungen verarbeiten. Sendet der Besucher eine Nachricht, verarbeitet Shoppingmart Global Telefonnummer, freigegebene Profilinformationen, Nachrichteninhalte, Anlagen und Kommunikationsmetadaten zur Bearbeitung der Anfrage.",
       "basis": "Angebots- und vorvertragliche Anfragen werden nach Art. 6 Abs. 1 lit. b DSGVO verarbeitet. Sonstige Geschäftskorrespondenz beruht gemäß Art. 6 Abs. 1 lit. f DSGVO auf dem berechtigten Interesse an effizienter Kommunikation über den vom Besucher gewählten Kanal.",
       "recipient": "WhatsApp ist ein eigenständiger Anbieter. Für Nutzer in der Europäischen Region wird der Dienst durch WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland, bereitgestellt. WhatsApp und andere Meta-Unternehmen verarbeiten Daten in eigener Verantwortung nach ihren Datenschutzbestimmungen.",
       "transfer": "WhatsApp gibt an, Informationen weltweit und gegebenenfalls in den USA sowie anderen Staaten außerhalb des EWR zu verarbeiten. Garantien und Übermittlungsmechanismen werden in den WhatsApp-Datenschutzhinweisen beschrieben.",
@@ -294,7 +307,7 @@
     },
     "retention": {
       "title": "Speicherdauer und Löschung",
-      "local": "Lokal gespeicherte Informationen verbleiben auf dem Endgerät, bis sie über die Browserfunktionen entfernt, überschrieben oder durch die Browserkonfiguration gelöscht werden. Shoppingmart Exports kann Daten, die das Endgerät nicht verlassen haben, weder aus der Ferne abrufen noch löschen.",
+      "local": "Lokal gespeicherte Informationen verbleiben auf dem Endgerät, bis sie über die Browserfunktionen entfernt, überschrieben oder durch die Browserkonfiguration gelöscht werden. Shoppingmart Global kann Daten, die das Endgerät nicht verlassen haben, weder aus der Ferne abrufen noch löschen.",
       "communication": "E-Mail- und WhatsApp-Korrespondenz wird nur so lange gespeichert, wie dies zur Bearbeitung der Anfrage, Vorbereitung oder Durchführung der Geschäftsbeziehung, Geltendmachung oder Abwehr von Ansprüchen und Erfüllung gesetzlicher Aufbewahrungspflichten erforderlich ist. Danach werden die Daten gelöscht oder gesperrt."
     },
     "rights": {
@@ -316,7 +329,7 @@
     "hero": {
       "kicker": "EU-Handelsbereitschaft",
       "title": "Compliance-orientierte Exporte von Indien nach Europa.",
-      "copy": "Shoppingmart Exports bereitet Beschaffungsgespräche mit Blick auf EU-Käufererwartungen vor: Datenschutz, Ursprungsnachweise, Zolldokumente, Produktstandards und transparente Versandakten.",
+      "copy": "Shoppingmart Global bereitet Beschaffungsgespräche mit Blick auf EU-Käufererwartungen vor: Datenschutz, Ursprungsnachweise, Zolldokumente, Produktstandards und transparente Versandakten.",
       "primaryCta": "Bereitschaftsmodell ansehen",
       "hideChecklist": "Checkliste ausblenden",
       "openChecklist": "Checkliste öffnen"
@@ -406,7 +419,7 @@
       "imageAlt": "Outdoor-Wohnbereich mit Pflanzen, Sitzgelegenheiten und Bodenbelägen",
       "kicker": "Individuelle Beschaffung aus Indien",
       "title": "Bauen Sie Ihr Traumhaus, ohne Beschaffungsstress.",
-      "copy": "Für Familien, die im Ausland bauen oder renovieren, verbindet Shoppingmart Exports indische Materialien, Handwerkskunst und Exportkoordination zu einer praktischen Beschaffungsreise.",
+      "copy": "Für Familien, die im Ausland bauen oder renovieren, verbindet Shoppingmart Global indische Materialien, Handwerkskunst und Exportkoordination zu einer praktischen Beschaffungsreise.",
       "primaryCta": "Hausanfrage starten",
       "secondaryCta": "Story ansehen",
       "metricsAria": "Fähigkeiten der individuellen Beschaffung",
@@ -509,7 +522,7 @@
       "kicker": "Sales-Kontakt",
       "title": "Sprechen Sie mit unserem Exportteam.",
       "copy": "Senden Sie Produkt, Bestimmungsort, Menge und Zeitplan. Unser Sales-Team prüft die Anfrage und meldet sich zeitnah bei Ihnen.",
-      "cardAria": "Sales-Kontakt von Shoppingmart Exports",
+      "cardAria": "Sales-Kontakt von Shoppingmart Global",
       "primaryEmail": "Primäre Sales-E-Mail",
       "cardCopy": "Nutzen Sie diese Adresse für Angebotsanfragen, Käuferanfragen, Lieferantenkoordination und Versandnachverfolgung."
     },
@@ -522,6 +535,51 @@
       "orderCopy": "Menge, Zielmarkt, Lieferzeitplan und bevorzugte Sendungsgröße.",
       "contactTitle": "Kontakt",
       "contactCopy": "Unternehmensname, Käuferkontakt, E-Mail, Telefon oder WhatsApp und bevorzugte Antwortzeit."
+    }
+  },
+  "discovery": {
+    "home": "Startseite",
+    "faq": "Fragen für Einkäufer",
+    "sitemap": "Seitenübersicht",
+    "breadcrumbs": "Brotkrumennavigation",
+    "explore": "Unsere Beschaffungsleistungen entdecken",
+    "intro": "Hier finden Sie Produktbeschaffung, Exportvorbereitung, Antworten für Einkäufer und Kontaktinformationen.",
+    "faqIntro": "Praktische Antworten, bevor Sie Unterstützung bei der Beschaffung aus Indien anfragen.",
+    "faqTitle": "Fragen zur Beschaffung aus Indien",
+    "faqCta": "Fragen für Einkäufer lesen",
+    "otherLanguages": "In einer anderen Sprache ansehen",
+    "next": "Besprechen Sie Ihren Beschaffungsbedarf",
+    "nextCopy": "Teilen Sie Produktspezifikationen, Menge, Zielland und Zeitplan mit, damit unser Team Ihre Anfrage prüfen kann.",
+    "notFound": "Seite nicht gefunden",
+    "notFoundCopy": "Unter dieser Adresse ist keine Seite verfügbar. Entdecken Sie unsere Leistungen oder kontaktieren Sie unser Team.",
+    "backHome": "Zur Startseite"
+  },
+  "faq": {
+    "items": {
+      "scope": {
+        "question": "Welche Produkte hilft Shoppingmart Global zu beschaffen?",
+        "answer": "Shoppingmart Global koordiniert die Beschaffung aus Indien für Konsumgüter, Lebensmittel und Grundnahrungsmittel, Textilien und individuelle Wohnprodukte. Die Unterstützung umfasst Produktsuche, Lieferantenkoordination, Qualitätskontrollpunkte, Verpackung und Versandvorbereitung."
+      },
+      "quote": {
+        "question": "Welche Angaben gehören in eine Beschaffungsanfrage?",
+        "answer": "Nennen Sie Produktkategorie, Spezifikationen oder Referenzbilder, ungefähre Menge, Zielland und Zeitplan. Verpackung, Qualitätsanforderungen und gewünschte Sendungsgröße helfen bei der Prüfung. Nutzen Sie das Angebotsformular oder schreiben Sie an das Vertriebsteam."
+      },
+      "minimum": {
+        "question": "Wie erfahre ich Preis, Mindestbestellmenge und Lieferzeit?",
+        "answer": "Fordern Sie ein Angebot für Ihr konkretes Produkt und Ihre Menge an. Preis, Mindestbestellmenge und Lieferzeit müssen für Lieferant, Spezifikationen, Verpackung und Zielort bestätigt werden, bevor eine Bestellung vereinbart wird."
+      },
+      "custom": {
+        "question": "Kann ich mehrere Produkte für ein Wohnprojekt anfragen?",
+        "answer": "Die individuelle Beschaffung umfasst koordinierte Anfragen für Böden und Oberflächen, modulare Küchen, Türen, Dekoration, Gebetsbereiche und Außenbereiche. Teilen Sie Raumpläne, Oberflächenwünsche, Mengen, Zielland, Zeitplan und Budgetrahmen mit, damit Produktbündelung und Versandplanung geprüft werden können."
+      },
+      "documents": {
+        "question": "Was sollte ich für die Exportvorbereitung bereitstellen?",
+        "answer": "Teilen Sie Produktspezifikationen, Zielmarkt, Verpackungs- und Kennzeichnungsanforderungen sowie gewünschte Zertifizierungs- oder Ursprungsinformationen mit. Die Anforderungen hängen vom Produkt und Zielland ab; Unterlagen und erforderliche Prüfungen sollten für die Sendung bestätigt werden."
+      },
+      "shipping": {
+        "question": "Kann ich Muster oder eine gemischte Sendung anfragen?",
+        "answer": "Das Anfrageformular bietet Muster oder Testbestellungen, Palettenbestellungen, Containerladungen und gemischte Produktsendungen. Wählen Sie die passende Option und beschreiben Sie Produkte und Mengen. Verfügbarkeit und Versandvereinbarungen werden im Rahmen der Anfrage geprüft."
+      }
     }
   }
 }

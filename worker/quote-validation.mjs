@@ -37,20 +37,25 @@ async function readBoundedRequestText(request) {
   const chunks = [];
   let receivedBytes = 0;
 
-  while (true) {
-    const { done, value } = await reader.read();
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
 
-    if (done) {
-      break;
+      if (done) {
+        break;
+      }
+
+      receivedBytes += value.byteLength;
+
+      if (receivedBytes > MAX_QUOTE_REQUEST_BYTES) {
+        await reader.cancel();
+        throw new Error("payload_too_large");
+      }
+
+      chunks.push(value);
     }
-
-    receivedBytes += value.byteLength;
-
-    if (receivedBytes > MAX_QUOTE_REQUEST_BYTES) {
-      throw new Error("payload_too_large");
-    }
-
-    chunks.push(value);
+  } finally {
+    reader.releaseLock();
   }
 
   const body = new Uint8Array(receivedBytes);
@@ -68,7 +73,7 @@ export async function parseJsonRequest(request) {
   const contentType = request.headers.get("content-type") ?? "";
   const contentLength = Number(request.headers.get("content-length") ?? "0");
 
-  if (!contentType.includes("application/json")) {
+  if (contentType.split(";", 1)[0].trim().toLowerCase() !== "application/json") {
     return { error: "unsupported_media_type" };
   }
 
@@ -102,16 +107,22 @@ export function normalizeQuotePayload(input) {
   const message = readBoundedString(enquiry.message, 4000);
   const errors = [];
 
-  if (fullName.length < 2) {
+  if (fullName.length < 2 || (typeof contact.fullName === "string" && contact.fullName.trim().length > 120)) {
     errors.push("fullName");
   }
 
-  if (!isValidEmail(email)) {
+  if (!isValidEmail(email) || (typeof contact.email === "string" && contact.email.trim().length > 160)) {
     errors.push("email");
   }
 
-  if (message.length < 24) {
+  if (message.length < 24 || (typeof enquiry.message === "string" && enquiry.message.trim().length > 4000)) {
     errors.push("message");
+  }
+
+  for (const field of ["companyName", "preferredContact"]) {
+    if (contact[field] != null && (typeof contact[field] !== "string" || contact[field].trim().length > 160)) {
+      errors.push(field);
+    }
   }
 
   if (consent.quotationFollowUpAccepted !== true) {
@@ -124,7 +135,7 @@ export function normalizeQuotePayload(input) {
 
   return {
     payload: {
-      requestId: `SME-PENDING-${crypto.randomUUID()}`,
+      requestId: `SMG-PENDING-${crypto.randomUUID()}`,
       schemaVersion: "quote-request.v1",
       submittedAt: now,
       source: "website-quote-form",

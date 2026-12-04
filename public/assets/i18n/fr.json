@@ -1,6 +1,6 @@
 {
   "common": {
-    "brandAlt": "Shoppingmart Exports"
+    "brandAlt": "Shoppingmart Global"
   },
   "language": {
     "label": "Langue",
@@ -10,28 +10,40 @@
   },
   "meta": {
     "home": {
-      "title": "Shoppingmart Exports | Plateforme mondiale de sourcing",
-      "description": "Shoppingmart Exports aide les acheteurs à sourcer des produits indiens avec des processus d'exportation documentés, des contrôles qualité et une coordination d'expédition."
+      "title": "Sourcing de produits en Inde | Shoppingmart Global",
+      "description": "Sourcez biens de consommation, alimentation, textiles et produits pour la maison en Inde avec coordination fournisseurs, qualité et préparation export."
     },
     "compliance": {
-      "title": "Conformité | Shoppingmart Exports",
-      "description": "Préparation export orientée conformité pour le sourcing de l'Inde vers l'Europe, incluant RGPD, preuves d'origine, documents douaniers et attentes produit de l'UE."
+      "title": "Préparation export : Inde vers Europe | Shoppingmart Global",
+      "description": "Découvrez notre approche des preuves d’origine, documents douaniers, exigences produit et préparation export de l’Inde vers l’Europe."
     },
     "contact": {
-      "title": "Contact | Shoppingmart Exports",
-      "description": "Contactez Shoppingmart Exports pour les demandes de devis, demandes acheteurs, coordination fournisseurs et suivi d'expédition."
+      "title": "Contacter notre équipe de sourcing Inde | Shoppingmart Global",
+      "description": "Demandez un accompagnement pour votre sourcing en Inde. Envoyez spécifications, quantité, destination et calendrier à notre équipe commerciale."
     },
     "customSourcing": {
-      "title": "Sourcing sur mesure | Shoppingmart Exports",
-      "description": "Sourcing sur mesure depuis l'Inde pour maisons de rêve, expéditions mixtes, décoration, carrelage, cuisines modulaires, temples et planification export prête à l'expédition."
+      "title": "Sourcing maison sur mesure en Inde | Shoppingmart Global",
+      "description": "Préparez le sourcing de carrelages, cuisines, portes et décoration en Inde avec coordination fournisseurs, emballage et préparation de l’expédition."
     },
     "privacyPolicy": {
-      "title": "Politique de confidentialité | Shoppingmart Exports",
-      "description": "Informations relatives à la confidentialité du site Shoppingmart Exports, au stockage dans le navigateur et aux communications par e-mail et WhatsApp."
+      "title": "Politique de confidentialité | Shoppingmart Global",
+      "description": "Informations relatives à la confidentialité du site Shoppingmart Global, au stockage dans le navigateur et aux communications par e-mail et WhatsApp."
+    },
+    "faq": {
+      "title": "Sourcing en Inde : questions acheteurs | Shoppingmart Global",
+      "description": "Réponses sur le sourcing de produits, les demandes de devis, les projets de maison, les expéditions et la préparation export."
+    },
+    "sitemap": {
+      "title": "Plan du site et services de sourcing | Shoppingmart Global",
+      "description": "Découvrez nos services, questions fréquentes, informations export et coordonnées en anglais, allemand et français."
+    },
+    "notFound": {
+      "title": "Page introuvable | Shoppingmart Global",
+      "description": "Retrouvez les services de sourcing, les informations acheteurs et les coordonnées sur le site Shoppingmart Global."
     }
   },
   "nav": {
-    "homeAria": "Accueil Shoppingmart Exports",
+    "homeAria": "Accueil Shoppingmart Global",
     "open": "Ouvrir la navigation",
     "products": "Produits",
     "customSourcing": "Sourcing sur mesure",
@@ -43,8 +55,8 @@
   "hero": {
     "videoUnsupported": "Votre navigateur ne prend pas en charge la balise vidéo.",
     "eyebrow": "Commerce mondial, simplifié",
-    "title": "Sourcing mondial. Gestion claire.",
-    "copy": "Produits, documents et logistique gérés avec clarté.",
+    "title": "Sourcez vos produits en Inde. En toute clarté.",
+    "copy": "Réunissez recherche de produits, coordination fournisseurs, points de contrôle qualité et préparation export dans une seule demande de sourcing.",
     "primaryCta": "Démarrer une demande",
     "secondaryCta": "Explorer les catégories",
     "metricsAria": "Points forts du service export",
@@ -66,7 +78,7 @@
   "intro": {
     "kicker": "Commerce conçu pour les acheteurs récurrents",
     "title": "Sourcer des produits avec moins d'intermédiaires et des dossiers export plus propres.",
-    "copy": "Shoppingmart Exports relie découverte produit, coordination fournisseurs, points de contrôle qualité, emballage et préparation fret dans un flux transparent pour les acheteurs internationaux."
+    "copy": "Shoppingmart Global relie découverte produit, coordination fournisseurs, points de contrôle qualité, emballage et préparation fret dans un flux transparent pour les acheteurs internationaux."
   },
   "products": {
     "kicker": "Catégories export",
@@ -220,6 +232,7 @@
       "privacy": "Veuillez confirmer la demande de suivi du devis et la prise de connaissance de la Politique de confidentialité.",
       "email": "Saisissez une adresse e-mail professionnelle valide.",
       "minlength": "Utilisez au moins {{ requiredLength }} caractères.",
+      "maxlength": "Utilisez au maximum {{requiredLength}} caractères.",
       "review": "Veuillez vérifier ce champ.",
       "submitFailed": "Nous n'avons pas pu enregistrer votre demande. Veuillez réessayer ou nous contacter directement."
     }
@@ -228,8 +241,8 @@
     "copy": "Plateforme mondiale de sourcing pour un approvisionnement produit prêt à l'export.",
     "contact": "Contact",
     "follow": "Suivez-nous",
-    "linkedin": "Visiter Shoppingmart Exports sur LinkedIn (s'ouvre dans un nouvel onglet)",
-    "whatsapp": "Démarrer une discussion WhatsApp avec Shoppingmart Exports (s'ouvre dans un nouvel onglet)",
+    "linkedin": "Visiter Shoppingmart Global sur LinkedIn (s'ouvre dans un nouvel onglet)",
+    "whatsapp": "Démarrer une discussion WhatsApp avec Shoppingmart Global (s'ouvre dans un nouvel onglet)",
     "rights": "Tous droits réservés.",
     "backToTop": "Retour en haut",
     "legalNavigation": "Informations juridiques",
@@ -239,10 +252,10 @@
     "kicker": "Informations sur la protection des données",
     "title": "Politique de confidentialité",
     "version": "Version actuelle",
-    "introduction": "La présente Politique de confidentialité décrit le traitement des données à caractère personnel lié au site Shoppingmart Exports. Elle concerne l'accès au site, les informations stockées dans le navigateur, les demandes commerciales et les communications initiées par e-mail ou WhatsApp.",
+    "introduction": "La présente Politique de confidentialité décrit le traitement des données à caractère personnel lié au site Shoppingmart Global. Elle concerne l'accès au site, les informations stockées dans le navigateur, les demandes commerciales et les communications initiées par e-mail ou WhatsApp.",
     "controller": {
       "title": "Responsable du traitement et contact",
-      "copy": "Shoppingmart Exports détermine les finalités et moyens des traitements décrits et agit donc en qualité de responsable du traitement au sens de l'article 4, point 7, du RGPD. Les demandes relatives à la protection des données et à l'exercice des droits peuvent être adressées à :"
+      "copy": "Shoppingmart Global détermine les finalités et moyens des traitements décrits et agit donc en qualité de responsable du traitement au sens de l'article 4, point 7, du RGPD. Les demandes relatives à la protection des données et à l'exercice des droits peuvent être adressées à :"
     },
     "scope": {
       "title": "Champ d'application",
@@ -256,15 +269,15 @@
     "storage": {
       "title": "Stockage local dans le navigateur",
       "copy": "Le site utilise la fonction de stockage local du navigateur. Les informations sont conservées sur l'appareil du visiteur et peuvent être relues lors de visites ultérieures.",
-      "language": "Préférence linguistique : la langue sélectionnée est conservée afin de respecter le choix du visiteur.",
+      "language": "Langue du site : la langue sélectionnée est indiquée par l’URL de la page. Le site ne conserve pas de nouvelle préférence linguistique dans le stockage local. Les préférences d’une version antérieure peuvent rester présentes jusqu’à la suppression des données du site.",
       "enquiry": "Formulaire de devis : les données saisies — notamment nom, e-mail, entreprise, coordonnées, marché, catégorie, volume, message et état de confirmation — peuvent être enregistrées localement afin de conserver le brouillon et son état de traitement. L'enregistrement peut également contenir un identifiant de demande et la langue du navigateur.",
       "control": "Le visiteur peut supprimer ces informations au moyen des commandes du navigateur relatives aux données du site. Le traitement sert la fonctionnalité demandée et la préparation d'une éventuelle relation commerciale conformément à l'article 6, paragraphe 1, point b), du RGPD."
     },
     "quotationProcessing": {
       "title": "Traitement du formulaire de devis",
-      "data": "Lors de l'envoi du formulaire de devis, le nom, l'adresse e-mail, l'entreprise, les coordonnées préférées, le marché de destination, la catégorie de produit, le volume d'expédition, le message, la langue du site, la demande de suivi du devis et la prise de connaissance de la Politique de confidentialité sont transmis à Shoppingmart Exports.",
+      "data": "Lors de l'envoi du formulaire de devis, le nom, l'adresse e-mail, l'entreprise, les coordonnées préférées, le marché de destination, la catégorie de produit, le volume d'expédition, le message, la langue du site, la demande de suivi du devis et la prise de connaissance de la Politique de confidentialité sont transmis à Shoppingmart Global.",
       "purpose": "Les données sont traitées pour examiner la demande, y répondre, préparer un devis et prendre les mesures précontractuelles demandées conformément à l'article 6, paragraphe 1, point b), du RGPD. La prévention des abus et la sécurité du service reposent sur les intérêts légitimes visés à l'article 6, paragraphe 1, point f), du RGPD.",
-      "recipients": "Cloudflare fournit, en qualité de sous-traitant, la diffusion du site, l'exécution du Worker et le stockage dans la base D1. Resend, exploité par Plus Five Five, Inc., traite l'envoi de l'e-mail de notification. La boîte commerciale désignée de Shoppingmart Exports et le personnel commercial autorisé reçoivent la demande pour son suivi.",
+      "recipients": "Cloudflare fournit, en qualité de sous-traitant, la diffusion du site, l'exécution du Worker et le stockage dans la base D1. Resend, exploité par Plus Five Five, Inc., traite l'envoi de l'e-mail de notification. La boîte commerciale désignée de Shoppingmart Global et le personnel commercial autorisé reçoivent la demande pour son suivi.",
       "transfers": "Ces prestataires peuvent traiter des données à caractère personnel hors de l'Espace économique européen. Lorsque cela est requis, les transferts sont protégés par une décision d'adéquation ou des garanties appropriées, notamment les clauses contractuelles types de la Commission européenne, dans le cadre de l'accord de traitement applicable.",
       "retention": "Les demandes de devis dans D1 et les copies de notification dans la boîte professionnelle désignée sont conservées pendant 12 mois au maximum. Lorsqu'une demande devient un élément d'un contrat ou d'un dossier commercial, les données nécessaires à cette relation, aux obligations légales de conservation ou aux recours juridiques peuvent être conservées pendant la durée applicable plus longue. Resend indique que les données d'e-mail sont conservées pendant 30 jours avec ses offres standard ; une durée configurée individuellement pour une offre Enterprise peut différer.",
       "deletion": "Les demandes arrivées à échéance qui restent dans la file de devis sont supprimées automatiquement. Un effacement anticipé peut être demandé au contact indiqué à la section 1, sous réserve des obligations légales de conservation et autres exceptions licites. Les copies pertinentes sont incluses dans le traitement d'une demande d'effacement acceptée."
@@ -276,12 +289,12 @@
     },
     "whatsapp": {
       "title": "Communication via WhatsApp",
-      "activation": "Le site contient un lien vers une discussion WhatsApp avec Shoppingmart Exports. Aucun kit de développement WhatsApp, pixel de suivi ou contenu social intégré n'est chargé. La connexion à WhatsApp n'est établie qu'après activation du lien par le visiteur.",
-      "data": "Lors de l'activation, WhatsApp peut traiter des données techniques de connexion et de compte selon ses propres conditions. Si un message est envoyé, Shoppingmart Exports traite le numéro de téléphone, les informations de profil rendues accessibles, le contenu, les pièces jointes et les métadonnées afin de gérer la demande.",
+      "activation": "Le site contient un lien vers une discussion WhatsApp avec Shoppingmart Global. Aucun kit de développement WhatsApp, pixel de suivi ou contenu social intégré n'est chargé. La connexion à WhatsApp n'est établie qu'après activation du lien par le visiteur.",
+      "data": "Lors de l'activation, WhatsApp peut traiter des données techniques de connexion et de compte selon ses propres conditions. Si un message est envoyé, Shoppingmart Global traite le numéro de téléphone, les informations de profil rendues accessibles, le contenu, les pièces jointes et les métadonnées afin de gérer la demande.",
       "basis": "Les demandes de devis et mesures précontractuelles reposent sur l'article 6, paragraphe 1, point b), du RGPD. Les autres correspondances professionnelles reposent sur l'article 6, paragraphe 1, point f), et l'intérêt légitime à communiquer efficacement par le canal choisi par le visiteur.",
       "recipient": "WhatsApp est un fournisseur indépendant. Pour les utilisateurs de la Région européenne, le service est fourni par WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irlande. WhatsApp et les autres sociétés Meta traitent les données sous leur propre responsabilité et conformément à leurs règles de confidentialité.",
       "transfer": "WhatsApp indique traiter les informations mondialement et pouvoir les transférer vers les États-Unis et d'autres pays hors de l'Espace économique européen. Les garanties et mécanismes applicables sont décrits dans sa politique de confidentialité.",
-      "voluntary": "L'utilisation de WhatsApp est facultative. Il est possible de contacter Shoppingmart Exports sans WhatsApp par e-mail à",
+      "voluntary": "L'utilisation de WhatsApp est facultative. Il est possible de contacter Shoppingmart Global sans WhatsApp par e-mail à",
       "providerPolicy": "Politique de confidentialité WhatsApp pour la Région européenne"
     },
     "external": {
@@ -294,7 +307,7 @@
     },
     "retention": {
       "title": "Durée de conservation et effacement",
-      "local": "Les informations stockées localement restent sur l'appareil jusqu'à leur suppression par les commandes du navigateur, leur écrasement par un usage ultérieur ou leur suppression par la configuration du navigateur. Shoppingmart Exports ne peut ni récupérer ni effacer à distance les données n'ayant pas quitté l'appareil.",
+      "local": "Les informations stockées localement restent sur l'appareil jusqu'à leur suppression par les commandes du navigateur, leur écrasement par un usage ultérieur ou leur suppression par la configuration du navigateur. Shoppingmart Global ne peut ni récupérer ni effacer à distance les données n'ayant pas quitté l'appareil.",
       "communication": "Les échanges par e-mail et WhatsApp sont conservés uniquement pendant la durée nécessaire au traitement de la demande, à la préparation ou l'exécution de la relation commerciale, à la constatation ou défense de droits et au respect des obligations légales commerciales, fiscales et documentaires. Ils sont ensuite effacés ou leur utilisation opérationnelle est restreinte."
     },
     "rights": {
@@ -316,7 +329,7 @@
     "hero": {
       "kicker": "Préparation commerciale UE",
       "title": "Exports orientés conformité de l'Inde vers l'Europe.",
-      "copy": "Shoppingmart Exports prépare les conversations de sourcing en tenant compte des attentes des acheteurs UE : protection des données, preuves d'origine, documents douaniers, normes produit et dossiers d'expédition transparents.",
+      "copy": "Shoppingmart Global prépare les conversations de sourcing en tenant compte des attentes des acheteurs UE : protection des données, preuves d'origine, documents douaniers, normes produit et dossiers d'expédition transparents.",
       "primaryCta": "Voir le modèle de préparation",
       "hideChecklist": "Masquer la checklist",
       "openChecklist": "Ouvrir la checklist"
@@ -406,7 +419,7 @@
       "imageAlt": "Patio extérieur avec plantes, assises et finitions de sol",
       "kicker": "Sourcing sur mesure depuis l'Inde",
       "title": "Construisez votre maison de rêve, sans stress de sourcing.",
-      "copy": "Pour les familles qui construisent ou rénovent à l'étranger, Shoppingmart Exports relie matériaux indiens, savoir-faire et coordination export dans un parcours de sourcing pratique.",
+      "copy": "Pour les familles qui construisent ou rénovent à l'étranger, Shoppingmart Global relie matériaux indiens, savoir-faire et coordination export dans un parcours de sourcing pratique.",
       "primaryCta": "Démarrer ma demande maison",
       "secondaryCta": "Explorer l'histoire",
       "metricsAria": "Capacités de sourcing sur mesure",
@@ -509,7 +522,7 @@
       "kicker": "Contact commercial",
       "title": "Parlez à notre équipe export.",
       "copy": "Envoyez votre produit, destination, quantité et calendrier. Notre équipe commerciale examinera la demande et vous contactera rapidement.",
-      "cardAria": "Contact commercial Shoppingmart Exports",
+      "cardAria": "Contact commercial Shoppingmart Global",
       "primaryEmail": "E-mail commercial principal",
       "cardCopy": "Utilisez cette adresse pour les demandes de devis, demandes acheteurs, coordination fournisseurs et suivi d'expédition."
     },
@@ -522,6 +535,51 @@
       "orderCopy": "Quantité, marché de destination, calendrier de livraison et taille d'expédition préférée.",
       "contactTitle": "Contact",
       "contactCopy": "Nom de l'entreprise, contact acheteur, e-mail, téléphone ou WhatsApp et créneau de réponse préféré."
+    }
+  },
+  "discovery": {
+    "home": "Accueil",
+    "faq": "Questions des acheteurs",
+    "sitemap": "Plan du site",
+    "breadcrumbs": "Fil d’Ariane",
+    "explore": "Découvrez nos services de sourcing",
+    "intro": "Retrouvez le sourcing de produits, la préparation à l’export, les réponses aux acheteurs et nos coordonnées.",
+    "faqIntro": "Des réponses pratiques avant de demander un accompagnement pour votre sourcing en Inde.",
+    "faqTitle": "Questions sur le sourcing en Inde",
+    "faqCta": "Lire les questions des acheteurs",
+    "otherLanguages": "Consulter dans une autre langue",
+    "next": "Parlons de vos besoins de sourcing",
+    "nextCopy": "Indiquez les spécifications, la quantité, la destination et le calendrier pour permettre à notre équipe d’étudier votre demande.",
+    "notFound": "Page introuvable",
+    "notFoundCopy": "Cette adresse ne correspond à aucune page de notre site. Découvrez nos services ou contactez notre équipe.",
+    "backHome": "Retour à l’accueil"
+  },
+  "faq": {
+    "items": {
+      "scope": {
+        "question": "Quels produits Shoppingmart Global aide-t-il à sourcer ?",
+        "answer": "Shoppingmart Global coordonne le sourcing en Inde de biens de consommation, de produits alimentaires de base, de textiles et de produits personnalisés pour la maison. L’accompagnement comprend la recherche de produits, la coordination fournisseurs, les points de contrôle qualité, l’emballage et la préparation de l’expédition."
+      },
+      "quote": {
+        "question": "Quelles informations inclure dans une demande de sourcing ?",
+        "answer": "Indiquez la catégorie de produit, les spécifications ou images de référence, la quantité approximative, le pays de destination et le calendrier. Les besoins d’emballage, de qualité et de volume d’expédition facilitent l’étude. Utilisez le formulaire de devis ou écrivez à l’équipe commerciale."
+      },
+      "minimum": {
+        "question": "Comment connaître le prix, la quantité minimale et le délai ?",
+        "answer": "Demandez un devis pour le produit et la quantité envisagés. Le prix, la quantité minimale et le délai doivent être confirmés selon le fournisseur, les spécifications, l’emballage et la destination avant de convenir d’une commande."
+      },
+      "custom": {
+        "question": "Puis-je demander plusieurs produits pour un projet de maison ?",
+        "answer": "Le sourcing sur mesure couvre des demandes coordonnées pour les sols, surfaces, cuisines modulaires, portes, décoration, espaces de prière et extérieurs. Transmettez plans, préférences de finition, quantités, destination, calendrier et budget indicatif pour étudier le regroupement des produits et l’expédition."
+      },
+      "documents": {
+        "question": "Que préparer pour les vérifications avant l’export ?",
+        "answer": "Communiquez les spécifications, le marché de destination, les besoins d’emballage et d’étiquetage, ainsi que les informations de certification ou d’origine demandées. Les exigences dépendent du produit et de la destination ; les documents et vérifications applicables doivent être confirmés pour l’expédition."
+      },
+      "shipping": {
+        "question": "Puis-je demander des échantillons ou une expédition mixte ?",
+        "answer": "Le formulaire propose des échantillons ou commandes d’essai, des commandes sur palette, des conteneurs et des expéditions mixtes. Choisissez l’option adaptée et décrivez les produits et quantités. La disponibilité et les modalités d’expédition sont examinées avec la demande."
+      }
     }
   }
 }

@@ -1,9 +1,9 @@
 {
-  "name": "shoppingmart-exports",
+  "name": "shoppingmart-global",
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "20.x || 22.x"
+    "node": "^22.23.1"
   },
   "scripts": {
     "ng": "ng",
@@ -11,8 +11,14 @@
     "test:worker": "node --test worker/*.test.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "deploy": "npm run build && wrangler deploy",
-    "preview": "npm run build && wrangler dev"
+    "deploy": "npm run check && wrangler deploy",
+    "preview": "npm run build && wrangler dev --local",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "prebuild": "npm run sitemap",
+    "test:seo": "node scripts/check-seo.mjs",
+    "test:preview": "node scripts/check-preview.mjs",
+    "check": "npm run test:worker && npm run test:client && npm run build && npm run test:seo",
+    "test:client": "node scripts/test-client.mjs"
   },
   "dependencies": {
     "@angular/animations": "21.2.17",
@@ -36,6 +42,8 @@
     "@types/node": "22.20.0",
     "sass": "^1.97.3",
     "typescript": "~5.9.0",
-    "wrangler": "^4.104.0"
+    "wrangler": "^4.104.0",
+    "parse5": "8.0.1",
+    "esbuild": "0.28.1"
   }
 }

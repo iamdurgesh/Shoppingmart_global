@@ -1,52 +1,35 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { afterNextRender, inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { inject, Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-
-import {
-  getInitialLanguage,
-  isSupportedLanguage,
-  LANGUAGE_OPTIONS,
-  persistLanguage,
-  type SupportedLanguage,
-} from './i18n.constants';
+import { isSupportedLanguage, LANGUAGE_OPTIONS, type SupportedLanguage } from './i18n.constants';
+import { localizedPath } from '../seo/site-paths';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly router = inject(Router);
   private readonly translocoService = inject(TranslocoService);
-
   readonly languages = LANGUAGE_OPTIONS;
 
   constructor() {
-    const preferredLanguage = this.isBrowser ? getInitialLanguage() : 'en';
-
-    // The static document is rendered in English. The browser must start from
-    // the same state for hydration, then it can restore the saved preference.
-    this.applyLanguage('en', false);
-
-    afterNextRender(() => {
-      if (this.isBrowser && preferredLanguage !== 'en') {
-        this.setLanguage(preferredLanguage);
-      }
-    });
+    // Start hydration in the language of the prerendered document. The URL,
+    // rather than browser preferences, determines the language of each page.
+    const language = this.document.documentElement.lang;
+    this.activateLanguage(isSupportedLanguage(language) ? language : 'en');
   }
 
   get activeLanguage(): SupportedLanguage {
-    const activeLanguage = this.translocoService.getActiveLang();
-    return isSupportedLanguage(activeLanguage) ? activeLanguage : 'en';
+    const language = this.translocoService.getActiveLang();
+    return isSupportedLanguage(language) ? language : 'en';
   }
 
-  setLanguage(language: SupportedLanguage): void {
-    this.applyLanguage(language, true);
-  }
-
-  private applyLanguage(language: SupportedLanguage, persist: boolean): void {
+  activateLanguage(language: SupportedLanguage): void {
     this.translocoService.setActiveLang(language);
     this.document.documentElement.lang = language;
+  }
 
-    if (persist) {
-      persistLanguage(language);
-    }
+  pathFor(language: SupportedLanguage): string {
+    return localizedPath(this.router.url, language);
   }
 }

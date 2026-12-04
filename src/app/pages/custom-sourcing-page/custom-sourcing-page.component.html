@@ -15,8 +15,8 @@
         {{ 'customSourcingPage.hero.copy' | transloco }}
       </p>
       <div class="hero-actions">
-        <a class="button primary" routerLink="/" fragment="quote">{{ 'customSourcingPage.hero.primaryCta' | transloco }}</a>
-        <a class="button secondary" href="#dream-home">{{ 'customSourcingPage.hero.secondaryCta' | transloco }}</a>
+        <a class="button primary" [routerLink]="'/' | localizedPath" fragment="quote">{{ 'customSourcingPage.hero.primaryCta' | transloco }}</a>
+        <a class="button secondary" [routerLink]="[]" fragment="dream-home">{{ 'customSourcingPage.hero.secondaryCta' | transloco }}</a>
       </div>
       <dl class="hero-metrics" [attr.aria-label]="'customSourcingPage.hero.metricsAria' | transloco">
         <div>
@@ -122,8 +122,8 @@
       </p>
     </div>
     <div class="sourcing-cta-actions">
-      <a class="button primary" routerLink="/" fragment="quote">{{ 'customSourcingPage.cta.primaryCta' | transloco }}</a>
-      <a class="button tertiary" routerLink="/contact">{{ 'customSourcingPage.cta.secondaryCta' | transloco }}</a>
+      <a class="button primary" [routerLink]="'/' | localizedPath" fragment="quote">{{ 'customSourcingPage.cta.primaryCta' | transloco }}</a>
+      <a class="button tertiary" [routerLink]="'/contact' | localizedPath">{{ 'customSourcingPage.cta.secondaryCta' | transloco }}</a>
     </div>
   </section>
 </main>

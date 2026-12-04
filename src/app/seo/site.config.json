@@ -1,0 +1,62 @@
+{
+  "origin": "https://shoppingmartglobal.com",
+  "name": "Shoppingmart Global",
+  "email": "global.sales@shoppingmartglobal.com",
+  "languages": [
+    "en",
+    "de",
+    "fr"
+  ],
+  "pages": [
+    {
+      "path": "",
+      "key": "home",
+      "labelKey": "discovery.home",
+      "schemaType": "WebPage"
+    },
+    {
+      "path": "products/custom-sourcing",
+      "key": "customSourcing",
+      "labelKey": "nav.customSourcing",
+      "schemaType": "WebPage"
+    },
+    {
+      "path": "compliance",
+      "key": "compliance",
+      "labelKey": "nav.compliance",
+      "schemaType": "WebPage"
+    },
+    {
+      "path": "contact",
+      "key": "contact",
+      "labelKey": "nav.contact",
+      "schemaType": "ContactPage"
+    },
+    {
+      "path": "faq",
+      "key": "faq",
+      "labelKey": "discovery.faq",
+      "schemaType": "FAQPage"
+    },
+    {
+      "path": "privacy-policy",
+      "key": "privacyPolicy",
+      "labelKey": "footer.privacyPolicy",
+      "schemaType": "WebPage"
+    },
+    {
+      "path": "sitemap",
+      "key": "sitemap",
+      "labelKey": "discovery.sitemap",
+      "schemaType": "CollectionPage"
+    }
+  ],
+  "faqIds": [
+    "scope",
+    "quote",
+    "minimum",
+    "custom",
+    "documents",
+    "shipping"
+  ]
+}

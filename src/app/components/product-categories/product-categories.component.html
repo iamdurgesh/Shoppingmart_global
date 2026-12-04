@@ -18,7 +18,7 @@
       @if (category.routerLink) {
         <a
           class="product-card product-card-link"
-          [routerLink]="category.routerLink"
+          [routerLink]="category.routerLink | localizedPath"
           [attr.aria-label]="category.titleKey | transloco"
         >
           <span class="product-icon">{{ category.number }}</span>

@@ -1,3 +1,4 @@
+import { LocalizedPathPipe } from '../../i18n/localized-path.pipe';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -12,7 +13,7 @@ interface ProductCategory {
 
 @Component({
   selector: 'app-product-categories',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [LocalizedPathPipe, RouterLink, TranslocoPipe],
   templateUrl: './product-categories.component.html',
   styleUrl: './product-categories.component.scss',
 })

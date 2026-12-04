@@ -1,0 +1,4 @@
+# Optional local notification credentials. Never commit a real API key.
+RESEND_API_KEY=""
+QUOTE_NOTIFICATION_FROM="Shoppingmart Global <global.sales@shoppingmartglobal.com>"
+QUOTE_NOTIFICATION_TO="global.sales@shoppingmartglobal.com"

@@ -7,8 +7,8 @@
 
     <div class="footer-contact">
       <h2>{{ 'footer.contact' | transloco }}</h2>
-      <a href="mailto:global.sales@shoppingmartexports.com">
-        global.sales&#64;shoppingmartexports.com
+      <a href="mailto:global.sales@shoppingmartglobal.com">
+        global.sales&#64;shoppingmartglobal.com
       </a>
     </div>
 
@@ -44,9 +44,11 @@
   </div>
 
   <div class="footer-bottom">
-    <p>&copy; {{ currentYear }} Shoppingmart Exports. {{ 'footer.rights' | transloco }}</p>
+    <p>&copy; {{ currentYear }} Shoppingmart Global. {{ 'footer.rights' | transloco }}</p>
     <nav [attr.aria-label]="'footer.legalNavigation' | transloco">
-      <a routerLink="/privacy-policy">{{ 'footer.privacyPolicy' | transloco }}</a>
+      <a [routerLink]="'/faq' | localizedPath">{{ 'discovery.faq' | transloco }}</a>
+      <a [routerLink]="'/sitemap' | localizedPath">{{ 'discovery.sitemap' | transloco }}</a>
+      <a [routerLink]="'/privacy-policy' | localizedPath">{{ 'footer.privacyPolicy' | transloco }}</a>
     </nav>
   </div>
 </footer>

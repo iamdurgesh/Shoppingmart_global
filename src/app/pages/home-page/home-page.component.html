@@ -4,5 +4,11 @@
   <app-product-categories />
   <app-process />
   <app-compliance />
+  <section class="section buyer-help" aria-labelledby="buyer-help-title">
+    <p class="section-kicker">{{ 'discovery.faq' | transloco }}</p>
+    <h2 id="buyer-help-title">{{ 'discovery.faqTitle' | transloco }}</h2>
+    <p>{{ 'discovery.faqIntro' | transloco }}</p>
+    <a class="button tertiary" [routerLink]="'/faq' | localizedPath">{{ 'discovery.faqCta' | transloco }}</a>
+  </section>
   <app-quote-form />
 </main>

@@ -1,3 +1,4 @@
+import { LocalizedPathPipe } from '../../i18n/localized-path.pipe';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, computed, HostListener, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -6,7 +7,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 import { LanguageService } from '../../i18n/language.service';
-import { isSupportedLanguage } from '../../i18n/i18n.constants';
+import { type SupportedLanguage } from '../../i18n/i18n.constants';
 
 interface NavItem {
   readonly labelKey: string;
@@ -16,7 +17,7 @@ interface NavItem {
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, BrandLogoComponent, TranslocoPipe],
+  imports: [LocalizedPathPipe, RouterLink, RouterLinkActive, BrandLogoComponent, TranslocoPipe],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -98,12 +99,7 @@ export class HeaderComponent implements OnInit {
     this.isLanguageMenuOpen = false;
   }
 
-  protected selectLanguage(language: string): void {
-    if (!isSupportedLanguage(language)) {
-      return;
-    }
-
-    this.languageService.setLanguage(language);
-    this.closeLanguageMenu();
+  protected languagePath(language: SupportedLanguage): string {
+    return this.languageService.pathFor(language);
   }
 }

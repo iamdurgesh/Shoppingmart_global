@@ -1,3 +1,4 @@
+import { LocalizedPathPipe } from '../../i18n/localized-path.pipe';
 import { isPlatformBrowser } from '@angular/common';
 import { Component, HostListener, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -7,7 +8,7 @@ import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, BrandLogoComponent, TranslocoPipe],
+  imports: [LocalizedPathPipe, RouterLink, BrandLogoComponent, TranslocoPipe],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })

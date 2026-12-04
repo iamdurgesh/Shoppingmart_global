@@ -2,8 +2,12 @@ function formatDateSegment(value) {
   return value.replaceAll("-", "").replaceAll(":", "").replace("T", "-").slice(0, 15);
 }
 
+export function createQuoteReferencePrefix(submittedAt) {
+  return `SMG-${formatDateSegment(submittedAt)}-Q`;
+}
+
 export function createQuoteReference(submittedAt, quoteNumber) {
-  return `SME-${formatDateSegment(submittedAt)}-Q${String(quoteNumber).padStart(6, "0")}`;
+  return `${createQuoteReferencePrefix(submittedAt)}${String(quoteNumber).padStart(6, "0")}`;
 }
 
 export function readLastInsertRowId(result) {

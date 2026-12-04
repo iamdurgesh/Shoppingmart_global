@@ -116,6 +116,7 @@
 }
 
 .language-menu {
+  visibility: hidden;
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
@@ -137,6 +138,7 @@
 }
 
 .language-switcher.is-open .language-menu {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
