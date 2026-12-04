@@ -1,51 +1,35 @@
+import site from "../src/app/seo/site.config.json" with { type: "json" };
 import { withHeaders } from "./http.mjs";
 import { handleQuoteRequest } from "./quote-route.mjs";
 import { deleteExpiredQuoteRequests } from "./quote-repository.mjs";
 
-const CANONICAL_HOST = "shoppingmartexports.com";
-const PUBLIC_ROUTES = new Set([
-  "/",
-  "/compliance",
-  "/contact",
-  "/privacy-policy",
-  "/products/custom-sourcing",
-]);
+const CANONICAL_HOST = new URL(site.origin).hostname;
+const PUBLIC_ROUTES = new Set(site.languages.flatMap(language => site.pages.map(page =>
+  '/' + [language === 'en' ? '' : language, page.path].filter(Boolean).join('/'),
+)));
 
 async function fetchAsset(env, request, assetPath) {
-  return env.ASSETS.fetch(new URL(assetPath, request.url));
+  const url = new URL(request.url);
+  url.pathname = assetPath;
+  url.search = '';
+  return env.ASSETS.fetch(new Request(url, request));
 }
 
-function shouldServeSpaShell(request, response) {
-  if (response.status !== 404) {
-    return false;
-  }
-
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    return false;
-  }
-
-  const pathname = new URL(request.url).pathname;
-
-  if (!PUBLIC_ROUTES.has(pathname)) {
-    return false;
-  }
-
-  if (pathname.includes(".")) {
-    return false;
-  }
-
-  const accept = request.headers.get("accept") ?? "";
-
-  return accept.includes("text/html") || accept.includes("*/*") || accept === "";
+function wantsHtml(request) {
+  return ['GET', 'HEAD'].includes(request.method) &&
+    (request.headers.get('accept') ?? '').includes('text/html');
 }
 
 function getCanonicalRedirect(requestUrl) {
   const sourceUrl = new URL(requestUrl);
-  const canonicalUrl = new URL(`${sourceUrl.pathname}${sourceUrl.search}`, `https://${CANONICAL_HOST}`);
+  const canonicalUrl = new URL(sourceUrl);
   let shouldRedirect = false;
 
-  if (sourceUrl.hostname === `www.${CANONICAL_HOST}`) {
-    shouldRedirect = true;
+  if ([CANONICAL_HOST, `www.${CANONICAL_HOST}`].includes(sourceUrl.hostname)) {
+    canonicalUrl.protocol = "https:";
+    canonicalUrl.hostname = CANONICAL_HOST;
+    canonicalUrl.port = "";
+    shouldRedirect = canonicalUrl.origin !== sourceUrl.origin;
   }
 
   if (sourceUrl.pathname.length > 1 && sourceUrl.pathname.endsWith("/")) {
@@ -80,9 +64,13 @@ export default {
 
     let response = await fetchAsset(env, request, requestUrl.pathname);
 
-    if (shouldServeSpaShell(request, response)) {
-      response = await fetchAsset(env, request, "/index.html");
-      return withHeaders(response, request, "/index.html");
+    if (response.status === 404 && wantsHtml(request)) {
+      const notFound = await fetchAsset(env, request, '/404');
+      if (notFound.ok) {
+        response = new Response(notFound.body, { status: 404, headers: notFound.headers });
+      }
+    } else if (requestUrl.pathname === '/404' && response.ok) {
+      response = new Response(response.body, { status: 404, headers: response.headers });
     }
 
     return withHeaders(response, request, requestUrl.pathname);

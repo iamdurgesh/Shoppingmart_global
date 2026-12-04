@@ -1,3 +1,6 @@
+import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizedPathPipe } from '../../i18n/localized-path.pipe';
 import { Component } from '@angular/core';
 
 import { ComplianceComponent } from '../../components/compliance/compliance.component';
@@ -9,7 +12,7 @@ import { QuoteFormComponent } from '../../components/quote-form/quote-form.compo
 
 @Component({
   selector: 'app-home-page',
-  imports: [
+  imports: [RouterLink, TranslocoPipe, LocalizedPathPipe,
     HeroComponent,
     IntroComponent,
     ProductCategoriesComponent,

@@ -7,7 +7,7 @@
         {{ 'compliancePage.hero.copy' | transloco }}
       </p>
       <div class="compliance-hero-actions">
-        <a class="button primary" href="#readiness">{{ 'compliancePage.hero.primaryCta' | transloco }}</a>
+        <a class="button primary" [routerLink]="[]" fragment="readiness">{{ 'compliancePage.hero.primaryCta' | transloco }}</a>
         <button class="button tertiary" type="button" (click)="toggleChecklist()">
           {{ (showChecklist ? 'compliancePage.hero.hideChecklist' : 'compliancePage.hero.openChecklist') | transloco }}
         </button>

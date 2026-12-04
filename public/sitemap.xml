@@ -1,23 +1,150 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://shoppingmartexports.com/</loc>
-    <lastmod>2026-06-27</lastmod>
+    <loc>https://shoppingmartglobal.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/"/>
   </url>
   <url>
-    <loc>https://shoppingmartexports.com/products/custom-sourcing</loc>
-    <lastmod>2026-06-27</lastmod>
+    <loc>https://shoppingmartglobal.com/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/"/>
   </url>
   <url>
-    <loc>https://shoppingmartexports.com/compliance</loc>
-    <lastmod>2026-06-27</lastmod>
+    <loc>https://shoppingmartglobal.com/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/"/>
   </url>
   <url>
-    <loc>https://shoppingmartexports.com/contact</loc>
-    <lastmod>2026-06-27</lastmod>
+    <loc>https://shoppingmartglobal.com/products/custom-sourcing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/products/custom-sourcing"/>
   </url>
   <url>
-    <loc>https://shoppingmartexports.com/privacy-policy</loc>
-    <lastmod>2026-06-27</lastmod>
+    <loc>https://shoppingmartglobal.com/de/products/custom-sourcing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/products/custom-sourcing"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/fr/products/custom-sourcing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/products/custom-sourcing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/products/custom-sourcing"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/compliance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/compliance"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/compliance"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/compliance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/compliance"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/de/compliance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/compliance"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/compliance"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/compliance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/compliance"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/fr/compliance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/compliance"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/compliance"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/compliance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/compliance"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/contact"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/de/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/contact"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/contact"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/faq"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/de/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/faq"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/fr/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/faq"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/de/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/fr/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/sitemap</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/sitemap"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/de/sitemap</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/sitemap"/>
+  </url>
+  <url>
+    <loc>https://shoppingmartglobal.com/fr/sitemap</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shoppingmartglobal.com/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://shoppingmartglobal.com/de/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shoppingmartglobal.com/fr/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shoppingmartglobal.com/sitemap"/>
   </url>
 </urlset>

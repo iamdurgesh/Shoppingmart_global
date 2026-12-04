@@ -1,9 +1,10 @@
-const IMMUTABLE_ASSET_PATTERN = /\.[0-9A-Z]{8,}\.(?:css|js)$/i;
+import site from "../src/app/seo/site.config.json" with { type: "json" };
+
+const IMMUTABLE_ASSET_PATTERN = /[.-][0-9A-Z]{8,}\.(?:css|js)$/i;
 
 export function buildSecurityHeaders(request, assetPath, responseStatus = 200, responseContentType = "") {
   const headers = new Headers();
   const isDocumentRequest =
-    responseStatus === 200 &&
     (request.method === "GET" || request.method === "HEAD") &&
     (responseContentType.includes("text/html") || assetPath.endsWith(".html") || assetPath === "/");
 
@@ -20,10 +21,13 @@ export function buildSecurityHeaders(request, assetPath, responseStatus = 200, r
 
   if (isDocumentRequest) {
     const requestUrl = new URL(request.url);
-    const canonicalUrl = new URL(requestUrl.pathname, "https://shoppingmartexports.com");
+    const canonicalUrl = new URL(site.origin);
+    canonicalUrl.pathname = requestUrl.pathname;
 
-    headers.set("Link", `<${canonicalUrl.href}>; rel="canonical"`);
-    headers.set("X-Robots-Tag", "index, follow");
+    if (responseStatus === 200) {
+      headers.set("Link", `<${canonicalUrl.href}>; rel="canonical"`);
+      headers.set("X-Robots-Tag", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+    }
     headers.set(
       "Content-Security-Policy",
       [
@@ -43,7 +47,11 @@ export function buildSecurityHeaders(request, assetPath, responseStatus = 200, r
     );
   }
 
-  if (IMMUTABLE_ASSET_PATTERN.test(assetPath)) {
+  if (responseStatus >= 400 || assetPath.startsWith('/api/')) {
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+
+  if (responseStatus === 200 && IMMUTABLE_ASSET_PATTERN.test(assetPath)) {
     headers.set("Cache-Control", "public, max-age=31536000, immutable");
   } else if (isDocumentRequest) {
     headers.set("Cache-Control", "public, max-age=0, must-revalidate");
@@ -54,6 +62,9 @@ export function buildSecurityHeaders(request, assetPath, responseStatus = 200, r
 
 export function withHeaders(response, request, assetPath) {
   const headers = new Headers(response.headers);
+  if (response.status >= 400) {
+    headers.delete('Link');
+  }
   const securityHeaders = buildSecurityHeaders(
     request,
     assetPath,

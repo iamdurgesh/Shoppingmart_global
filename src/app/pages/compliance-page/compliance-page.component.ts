@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
@@ -35,7 +36,7 @@ interface SpherePoint {
 
 @Component({
   selector: 'app-compliance-page',
-  imports: [TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe],
   templateUrl: './compliance-page.component.html',
   styleUrl: './compliance-page.component.scss',
 })

@@ -1,21 +1,23 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "shoppingmart-exports",
+  "name": "shoppingmart-global",
   "main": "./worker/index.mjs",
   "compatibility_date": "2026-06-02",
   "assets": {
-    "directory": "./dist/shoppingmart-exports/browser",
+    "directory": "./dist/shoppingmart-global/browser",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none"
   },
   "routes": [
     {
-      "pattern": "shoppingmartexports.com/*",
-      "zone_name": "shoppingmartexports.com"
+      "pattern": "shoppingmartglobal.com/*",
+      "zone_name": "shoppingmartglobal.com"
     },
     {
-      "pattern": "www.shoppingmartexports.com/*",
-      "zone_name": "shoppingmartexports.com"
+      "pattern": "www.shoppingmartglobal.com/*",
+      "zone_name": "shoppingmartglobal.com"
     }
   ],
   "d1_databases": [
@@ -36,12 +38,20 @@
     }
   ],
   "vars": {
-    "QUOTE_RETENTION_DAYS": "365"
+    "QUOTE_RETENTION_DAYS": "365",
+    "QUOTE_NOTIFICATION_FROM": "Shoppingmart Global <global.sales@shoppingmartglobal.com>",
+    "QUOTE_NOTIFICATION_TO": "global.sales@shoppingmartglobal.com"
   },
   "triggers": {
-    "crons": ["17 2 * * *"]
+    "crons": [
+      "17 2 * * *"
+    ]
   },
   "observability": {
     "enabled": true
+  },
+  "dev": {
+    "host": "localhost:8787",
+    "port": 8787
   }
 }

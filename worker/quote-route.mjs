@@ -4,8 +4,8 @@ import { insertQuoteRequest, updateQuoteNotificationStatus } from "./quote-repos
 import { normalizeQuotePayload, parseJsonRequest } from "./quote-validation.mjs";
 
 const ALLOWED_ORIGINS = new Set([
-  "https://shoppingmartexports.com",
-  "https://www.shoppingmartexports.com",
+  "https://shoppingmartglobal.com",
+  "https://www.shoppingmartglobal.com",
 ]);
 
 function hasAllowedOrigin(request) {
@@ -58,7 +58,7 @@ export async function handleQuoteRequest(request, env) {
   const parsed = await parseJsonRequest(request);
 
   if (parsed.error) {
-    return jsonResponse(request, { error: parsed.error }, { status: parsed.error === "payload_too_large" ? 413 : 400 });
+    return jsonResponse(request, { error: parsed.error }, { status: parsed.error === "payload_too_large" ? 413 : parsed.error === "unsupported_media_type" ? 415 : 400 });
   }
 
   const normalized = normalizeQuotePayload(parsed.body);
@@ -78,8 +78,8 @@ export async function handleQuoteRequest(request, env) {
 
   const notificationStatus = await sendQuoteNotification(env, storedPayload).catch(() => "failed");
 
-  if (notificationStatus === "failed") {
-    console.error("quote.notification_failed");
+  if (notificationStatus !== "sent") {
+    console.error(`quote.notification_${notificationStatus}`);
   }
 
   await updateQuoteNotificationStatus(env.QUOTE_DB, storedPayload.requestId, notificationStatus).catch(() => {

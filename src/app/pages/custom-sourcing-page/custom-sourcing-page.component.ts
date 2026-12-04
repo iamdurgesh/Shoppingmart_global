@@ -1,3 +1,4 @@
+import { LocalizedPathPipe } from '../../i18n/localized-path.pipe';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -17,7 +18,7 @@ interface SourcingStep {
 
 @Component({
   selector: 'app-custom-sourcing-page',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [LocalizedPathPipe, RouterLink, TranslocoPipe],
   templateUrl: './custom-sourcing-page.component.html',
   styleUrl: './custom-sourcing-page.component.scss',
 })

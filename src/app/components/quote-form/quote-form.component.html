@@ -17,6 +17,7 @@
               type="text"
               autocomplete="name"
               formControlName="name"
+              maxlength="120"
             >
             @if (errorMessage('name'); as error) {
               <span class="field-error">{{ error.key | transloco: error.params }}</span>
@@ -28,10 +29,30 @@
               type="email"
               autocomplete="email"
               formControlName="email"
+              maxlength="160"
             >
             @if (errorMessage('email'); as error) {
               <span class="field-error">{{ error.key | transloco: error.params }}</span>
             }
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            {{ 'quote.fields.market' | transloco }}
+            <select formControlName="market">
+              @for (market of markets; track market.value) {
+                <option [value]="market.value">{{ market.labelKey | transloco }}</option>
+              }
+            </select>
+          </label>
+          <label>
+            {{ 'quote.fields.category' | transloco }}
+            <select formControlName="category">
+              @for (category of categories; track category.value) {
+                <option [value]="category.value">{{ category.labelKey | transloco }}</option>
+              }
+            </select>
           </label>
         </div>
 
@@ -54,7 +75,11 @@
               type="text"
               autocomplete="organization"
               formControlName="company"
+              maxlength="160"
             >
+            @if (errorMessage('company'); as error) {
+              <span class="field-error">{{ error.key | transloco: error.params }}</span>
+            }
           </label>
           <label>
             {{ 'quote.fields.contactDetails' | transloco }}
@@ -63,7 +88,11 @@
               autocomplete="tel"
               [placeholder]="'quote.placeholders.contactDetails' | transloco"
               formControlName="contactDetails"
+              maxlength="160"
             >
+            @if (errorMessage('contactDetails'); as error) {
+              <span class="field-error">{{ error.key | transloco: error.params }}</span>
+            }
           </label>
         </div>
 
@@ -73,6 +102,7 @@
             rows="4"
             [placeholder]="'quote.placeholders.message' | transloco"
             formControlName="message"
+            maxlength="4000"
           ></textarea>
           @if (errorMessage('message'); as error) {
             <span class="field-error">{{ error.key | transloco: error.params }}</span>
@@ -82,7 +112,7 @@
           <input type="checkbox" formControlName="privacyAccepted">
           <span>
             {{ 'quote.fields.privacy' | transloco }}
-            <a class="privacy-policy-link" routerLink="/privacy-policy">
+            <a class="privacy-policy-link" [routerLink]="'/privacy-policy' | localizedPath">
               {{ 'quote.fields.privacyPolicy' | transloco }}
             </a>.
           </span>
@@ -101,7 +131,7 @@
         </div>
       }
       @if (submitError(); as errorKey) {
-        <p class="submit-error full-field">{{ errorKey | transloco }}</p>
+        <p class="submit-error full-field" role="alert">{{ errorKey | transloco }}</p>
       }
       <button class="button primary full-width" type="submit" [disabled]="!canSubmit()">
         @if (isSubmitting()) {

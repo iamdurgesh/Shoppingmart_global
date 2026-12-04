@@ -1,0 +1,25 @@
+<main class="information-page" id="top">
+  <header class="information-hero">
+    <p class="section-kicker">{{ 'discovery.faq' | transloco }}</p>
+    <h1>{{ 'discovery.faqTitle' | transloco }}</h1>
+    <p>{{ 'discovery.faqIntro' | transloco }}</p>
+  </header>
+  <div class="information-body">
+    @for (id of site.faqIds; track id) {
+      <section class="answer" [id]="id" [attr.aria-labelledby]="id + '-question'">
+        <h2 [id]="id + '-question'">{{ ('faq.items.' + id + '.question') | transloco }}</h2>
+        <p>{{ ('faq.items.' + id + '.answer') | transloco }}</p>
+      </section>
+    }
+    <nav class="related-links" [attr.aria-label]="'discovery.explore' | transloco">
+      <a [routerLink]="'/products/custom-sourcing' | localizedPath">{{ 'nav.customSourcing' | transloco }}</a>
+      <a [routerLink]="'/compliance' | localizedPath">{{ 'nav.compliance' | transloco }}</a>
+      <a [routerLink]="'/contact' | localizedPath">{{ 'nav.contact' | transloco }}</a>
+    </nav>
+    <section class="next-step">
+      <h2>{{ 'discovery.next' | transloco }}</h2>
+      <p>{{ 'discovery.nextCopy' | transloco }}</p>
+      <a class="button primary" [routerLink]="'/' | localizedPath" fragment="quote">{{ 'nav.quote' | transloco }}</a>
+    </section>
+  </div>
+</main>

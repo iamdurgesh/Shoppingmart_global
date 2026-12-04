@@ -5,10 +5,12 @@ import { Meta, Title } from '@angular/platform-browser';
 import { TranslocoService } from '@jsverse/transloco';
 import { filter, merge, startWith, switchMap, take } from 'rxjs';
 
+import { SUPPORTED_LANGUAGES, isSupportedLanguage } from './i18n.constants';
+import { localizedPath, site } from '../seo/site-paths';
+import { buildStructuredData } from '../seo/structured-data';
+
 @Injectable({ providedIn: 'root' })
 export class SeoI18nService {
-  private static readonly siteOrigin = 'https://shoppingmartexports.com';
-
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
   private readonly meta = inject(Meta);
@@ -58,14 +60,40 @@ export class SeoI18nService {
 
     this.updatePropertyMeta('og:url', canonicalUrl);
     this.updatePropertyMeta('og:locale', this.getOpenGraphLocale());
+    const page = site.pages.find(page => page.key === snapshot.data['pageKey']);
+    const language = this.translocoService.getActiveLang();
+    const noindex = snapshot.data['noindex'] === true || !page;
+    const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+    this.updateNamedMeta('robots', robots);
+    this.updateNamedMeta('googlebot', robots);
+    this.document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.parentNode?.removeChild(link));
+    const previousSchema = this.document.getElementById('site-structured-data');
+    previousSchema?.parentNode?.removeChild(previousSchema);
+    if (noindex || !page || !isSupportedLanguage(language)) {
+      const canonical = this.document.head.querySelector('link[rel="canonical"]');
+      canonical?.parentNode?.removeChild(canonical);
+      return;
+    }
     this.updateCanonicalLink(canonicalUrl);
+    for (const alternate of [...SUPPORTED_LANGUAGES, 'x-default'] as const) {
+      const link = this.document.createElement('link');
+      link.rel = 'alternate';
+      link.hreflang = alternate;
+      link.href = site.origin + localizedPath(page.path, alternate === 'x-default' ? 'en' : alternate);
+      this.document.head.appendChild(link);
+    }
+    const structuredData = this.document.createElement('script');
+    structuredData.id = 'site-structured-data';
+    structuredData.type = 'application/ld+json';
+    structuredData.textContent = JSON.stringify(buildStructuredData(page, language, key => this.translocoService.translate(key))).replace(/</g, '\\u003c');
+    this.document.head.appendChild(structuredData);
   }
 
   private getCanonicalUrl(): string {
     const routePath = this.router.url.split(/[?#]/, 1)[0];
     const normalizedPath = routePath === '/' ? '/' : routePath.replace(/\/$/, '');
 
-    return `${SeoI18nService.siteOrigin}${normalizedPath}`;
+    return `${site.origin}${normalizedPath}`;
   }
 
   private getOpenGraphLocale(): string {
@@ -92,7 +120,7 @@ export class SeoI18nService {
     if (!canonicalLink) {
       canonicalLink = this.document.createElement('link');
       canonicalLink.rel = 'canonical';
-      this.document.head.append(canonicalLink);
+      this.document.head.appendChild(canonicalLink);
     }
 
     canonicalLink.href = url;

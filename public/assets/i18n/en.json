@@ -1,6 +1,6 @@
 {
   "common": {
-    "brandAlt": "Shoppingmart Exports"
+    "brandAlt": "Shoppingmart Global"
   },
   "language": {
     "label": "Language",
@@ -10,28 +10,40 @@
   },
   "meta": {
     "home": {
-      "title": "Shoppingmart Exports | Global Sourcing Platform",
-      "description": "Shoppingmart Exports helps buyers source Indian products with documented export workflows, quality checks, and shipment coordination."
+      "title": "Product Sourcing from India | Shoppingmart Global",
+      "description": "Source Indian consumer goods, food, textiles, and custom home products with supplier coordination, quality checkpoints, and export preparation."
     },
     "compliance": {
-      "title": "Compliance | Shoppingmart Exports",
-      "description": "Compliance-aware export readiness for India to Europe sourcing, including GDPR, origin records, customs documents, and EU product expectations."
+      "title": "Export Readiness: India to Europe | Shoppingmart Global",
+      "description": "Explore our approach to origin records, customs documentation, product requirements, and export readiness for sourcing from India to Europe."
     },
     "contact": {
-      "title": "Contact | Shoppingmart Exports",
-      "description": "Contact Shoppingmart Exports for quotation requests, buyer enquiries, supplier coordination, and shipment follow-up."
+      "title": "Contact Our India Sourcing Team | Shoppingmart Global",
+      "description": "Request sourcing support from India. Send product specifications, quantity, destination, and timeline to the Shoppingmart Global sales team."
     },
     "customSourcing": {
-      "title": "Custom Sourcing | Shoppingmart Exports",
-      "description": "Custom sourcing from India for dream homes, mixed product shipments, home decor, tiles, modular kitchens, temples, and export-ready supply planning."
+      "title": "Custom Home Sourcing from India | Shoppingmart Global",
+      "description": "Plan sourcing from India for tiles, kitchens, doors, decor, and home projects, with supplier coordination, packing, and shipment preparation."
     },
     "privacyPolicy": {
-      "title": "Privacy Policy | Shoppingmart Exports",
-      "description": "Privacy information concerning the Shoppingmart Exports website, browser storage, enquiries, email and WhatsApp communication."
+      "title": "Privacy Policy | Shoppingmart Global",
+      "description": "Privacy information concerning the Shoppingmart Global website, browser storage, enquiries, email and WhatsApp communication."
+    },
+    "faq": {
+      "title": "Sourcing from India: Buyer FAQ | Shoppingmart Global",
+      "description": "Answers about product sourcing, quotation details, custom home projects, shipment options, and export preparation with Shoppingmart Global."
+    },
+    "sitemap": {
+      "title": "Site Map: Sourcing Services and Buyer Guides | Shoppingmart Global",
+      "description": "Explore Shoppingmart Global services, sourcing FAQs, export-readiness information, contact details, and pages in English, German, and French."
+    },
+    "notFound": {
+      "title": "Page Not Found | Shoppingmart Global",
+      "description": "Find sourcing services, buyer information, and contact details on the Shoppingmart Global site."
     }
   },
   "nav": {
-    "homeAria": "Shoppingmart Exports home",
+    "homeAria": "Shoppingmart Global home",
     "open": "Open navigation",
     "products": "Products",
     "customSourcing": "Custom Sourcing",
@@ -43,8 +55,8 @@
   "hero": {
     "videoUnsupported": "Your browser does not support the video tag.",
     "eyebrow": "Global trade, simplified",
-    "title": "Global sourcing. Clearly handled.",
-    "copy": "Products, documents, and logistics handled with clarity.",
+    "title": "Source products from India. Clearly handled.",
+    "copy": "Connect product discovery, supplier coordination, quality checkpoints, and export preparation through one sourcing enquiry.",
     "primaryCta": "Start an enquiry",
     "secondaryCta": "Explore categories",
     "metricsAria": "Export service highlights",
@@ -66,7 +78,7 @@
   "intro": {
     "kicker": "Trade built for repeat buyers",
     "title": "Source products with fewer handoffs and cleaner export paperwork.",
-    "copy": "Shoppingmart Exports connects product discovery, supplier coordination, quality checkpoints, packing, and freight readiness into one transparent workflow for overseas buyers."
+    "copy": "Shoppingmart Global connects product discovery, supplier coordination, quality checkpoints, packing, and freight readiness into one transparent workflow for overseas buyers."
   },
   "products": {
     "kicker": "Export categories",
@@ -220,6 +232,7 @@
       "privacy": "Please confirm the quotation follow-up request and Privacy Policy acknowledgement.",
       "email": "Enter a valid business email address.",
       "minlength": "Use at least {{ requiredLength }} characters.",
+      "maxlength": "Use no more than {{requiredLength}} characters.",
       "review": "Please review this field.",
       "submitFailed": "We could not save your request. Please try again or contact us directly."
     }
@@ -228,8 +241,8 @@
     "copy": "Global sourcing platform for export-ready product supply.",
     "contact": "Contact",
     "follow": "Follow us",
-    "linkedin": "Visit Shoppingmart Exports on LinkedIn (opens in a new tab)",
-    "whatsapp": "Start a WhatsApp chat with Shoppingmart Exports (opens in a new tab)",
+    "linkedin": "Visit Shoppingmart Global on LinkedIn (opens in a new tab)",
+    "whatsapp": "Start a WhatsApp chat with Shoppingmart Global (opens in a new tab)",
     "rights": "All rights reserved.",
     "backToTop": "Back to top",
     "legalNavigation": "Legal information",
@@ -239,10 +252,10 @@
     "kicker": "Data protection information",
     "title": "Privacy Policy",
     "version": "Current version",
-    "introduction": "This Privacy Policy provides information on the processing of personal data in connection with the Shoppingmart Exports website. It applies to website access, information stored in the visitor's browser, business enquiries, and communications initiated by email or WhatsApp.",
+    "introduction": "This Privacy Policy provides information on the processing of personal data in connection with the Shoppingmart Global website. It applies to website access, information stored in the visitor's browser, business enquiries, and communications initiated by email or WhatsApp.",
     "controller": {
       "title": "Controller and contact",
-      "copy": "Shoppingmart Exports determines the purposes and means of the processing described in this Privacy Policy and is therefore the controller within the meaning of Article 4(7) GDPR. Enquiries concerning data protection and the exercise of data-subject rights may be addressed to:"
+      "copy": "Shoppingmart Global determines the purposes and means of the processing described in this Privacy Policy and is therefore the controller within the meaning of Article 4(7) GDPR. Enquiries concerning data protection and the exercise of data-subject rights may be addressed to:"
     },
     "scope": {
       "title": "Scope of this Privacy Policy",
@@ -256,32 +269,32 @@
     "storage": {
       "title": "Local storage in the visitor's browser",
       "copy": "The website uses the browser's local-storage facility. The information is stored on the visitor's device and may be read by the website on subsequent visits.",
-      "language": "Language preference: the selected website language is stored to retain the visitor's choice.",
+      "language": "Website language: the selected language is represented by the page URL. The site does not store a new language preference in local storage. Preferences saved by an earlier version may remain until you clear site data.",
       "enquiry": "Quotation form: entries made in the quotation form—including name, email address, company, contact details, market, category, shipment volume, message and confirmation status—may be stored locally to retain the draft and its processing status. The stored record may also contain a request identifier and browser language.",
       "control": "The visitor may remove this information through the browser controls for deleting site data. Processing serves the requested form functionality and preparation of a potential business enquiry pursuant to Article 6(1)(b) GDPR."
     },
     "quotationProcessing": {
       "title": "Quotation form processing",
-      "data": "When the quotation form is submitted, the entered name, email address, company, preferred contact details, destination market, product category, shipment size, enquiry message, website language, requested quotation follow-up and acknowledgement of the privacy notice are transmitted to Shoppingmart Exports.",
+      "data": "When the quotation form is submitted, the entered name, email address, company, preferred contact details, destination market, product category, shipment size, enquiry message, website language, requested quotation follow-up and acknowledgement of the privacy notice are transmitted to Shoppingmart Global.",
       "purpose": "The data is processed to review and respond to the enquiry, prepare a quotation and take requested pre-contractual steps under Article 6(1)(b) GDPR. Abuse prevention and service security are based on the legitimate interests under Article 6(1)(f) GDPR.",
-      "recipients": "Cloudflare provides website delivery, Worker execution and D1 database storage as a processor. Resend, operated by Plus Five Five, Inc., processes delivery of the notification email. The designated Shoppingmart Exports sales mailbox and authorised sales personnel receive the enquiry for follow-up.",
+      "recipients": "Cloudflare provides website delivery, Worker execution and D1 database storage as a processor. Resend, operated by Plus Five Five, Inc., processes delivery of the notification email. The designated Shoppingmart Global sales mailbox and authorised sales personnel receive the enquiry for follow-up.",
       "transfers": "These providers may process personal data outside the European Economic Area. Where required, transfers are protected by an adequacy decision or appropriate safeguards, including the European Commission's Standard Contractual Clauses, under the applicable data-processing agreement.",
       "retention": "Quotation enquiries in D1 and notification copies in the designated business mailbox are retained for no longer than 12 months. If an enquiry becomes part of a contract or business record, data required for that relationship, statutory retention duties or legal claims may be retained for the applicable longer period. Resend states that email data is retained for 30 days on its standard plans; individually configured enterprise retention may differ.",
       "deletion": "Expired enquiries that remain in the quotation queue are deleted automatically. Earlier erasure may be requested using the contact in section 1, subject to statutory retention duties and other lawful exceptions. Relevant copies are included in the handling of an accepted erasure request."
     },
     "contact": {
       "title": "Contact by email and business enquiries",
-      "copy": "The email link opens the visitor's locally configured email application. Personal data is transmitted to Shoppingmart Exports only where the visitor independently sends an email. The data processed may include sender and contact details, message content, attachments and communication metadata. It is used to respond to and administer the enquiry.",
+      "copy": "The email link opens the visitor's locally configured email application. Personal data is transmitted to Shoppingmart Global only where the visitor independently sends an email. The data processed may include sender and contact details, message content, attachments and communication metadata. It is used to respond to and administer the enquiry.",
       "basis": "Where communication concerns a quotation, contract negotiations or steps requested before entering into a contract, processing is based on Article 6(1)(b) GDPR. General business correspondence is processed pursuant to Article 6(1)(f) GDPR, based on the legitimate interest in responding to and documenting business communications. Statutory retention obligations are based on Article 6(1)(c) GDPR where applicable."
     },
     "whatsapp": {
       "title": "Communication via WhatsApp",
-      "activation": "The website contains a link to a WhatsApp chat with Shoppingmart Exports. No WhatsApp software development kit, tracking pixel or embedded social-media content is loaded by this website. A connection to WhatsApp is initiated only when the visitor activates the link.",
-      "data": "Upon activation, WhatsApp may process technical connection and account data in accordance with its own terms. If the visitor sends a message, Shoppingmart Exports processes the sender's telephone number, profile information made available by the sender, message content, attachments and communication metadata for the purpose of responding to and administering the enquiry.",
+      "activation": "The website contains a link to a WhatsApp chat with Shoppingmart Global. No WhatsApp software development kit, tracking pixel or embedded social-media content is loaded by this website. A connection to WhatsApp is initiated only when the visitor activates the link.",
+      "data": "Upon activation, WhatsApp may process technical connection and account data in accordance with its own terms. If the visitor sends a message, Shoppingmart Global processes the sender's telephone number, profile information made available by the sender, message content, attachments and communication metadata for the purpose of responding to and administering the enquiry.",
       "basis": "Processing of quotation and pre-contractual enquiries is based on Article 6(1)(b) GDPR. Other business correspondence is processed pursuant to Article 6(1)(f) GDPR, based on the legitimate interest in maintaining efficient business communications through a channel selected by the visitor.",
       "recipient": "WhatsApp is an independent provider. For users in the European Region, the service is provided by WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland. WhatsApp and other Meta companies process data under their own responsibility and in accordance with their own privacy terms.",
       "transfer": "WhatsApp states that information is processed globally and may be transferred to the United States and other countries outside the European Economic Area. The applicable safeguards and transfer mechanisms are described in WhatsApp's privacy information.",
-      "voluntary": "Use of WhatsApp is voluntary. Visitors may contact Shoppingmart Exports without using WhatsApp by sending an email to",
+      "voluntary": "Use of WhatsApp is voluntary. Visitors may contact Shoppingmart Global without using WhatsApp by sending an email to",
       "providerPolicy": "WhatsApp Privacy Policy for the European Region"
     },
     "external": {
@@ -294,7 +307,7 @@
     },
     "retention": {
       "title": "Retention and erasure",
-      "local": "Information stored in browser local storage remains on the visitor's device until it is removed through the browser's site-data controls, overwritten by later use or deleted by browser configuration. Shoppingmart Exports cannot remotely retrieve or erase data that has not left the visitor's device.",
+      "local": "Information stored in browser local storage remains on the visitor's device until it is removed through the browser's site-data controls, overwritten by later use or deleted by browser configuration. Shoppingmart Global cannot remotely retrieve or erase data that has not left the visitor's device.",
       "communication": "Email and WhatsApp correspondence is retained only for as long as necessary to respond to the enquiry, conduct or prepare the business relationship, establish or defend legal claims, and comply with applicable commercial, tax and record-keeping obligations. Upon expiry of the relevant purpose and mandatory retention periods, the data is erased or restricted from further operational use."
     },
     "rights": {
@@ -316,7 +329,7 @@
     "hero": {
       "kicker": "EU trade readiness",
       "title": "Compliance-aware exports from India to Europe.",
-      "copy": "Shoppingmart Exports prepares sourcing conversations with EU buyer expectations in mind: data protection, origin records, customs documents, product standards, and transparent shipment files.",
+      "copy": "Shoppingmart Global prepares sourcing conversations with EU buyer expectations in mind: data protection, origin records, customs documents, product standards, and transparent shipment files.",
       "primaryCta": "View readiness model",
       "hideChecklist": "Hide checklist",
       "openChecklist": "Open checklist"
@@ -406,7 +419,7 @@
       "imageAlt": "Outdoor home patio with plants, seating, and flooring finishes",
       "kicker": "Custom sourcing from India",
       "title": "Build your dream home, without sourcing stress.",
-      "copy": "For families building or renovating abroad, Shoppingmart Exports connects Indian materials, craftsmanship, and export coordination into one practical sourcing journey.",
+      "copy": "For families building or renovating abroad, Shoppingmart Global connects Indian materials, craftsmanship, and export coordination into one practical sourcing journey.",
       "primaryCta": "Start my home enquiry",
       "secondaryCta": "Explore the story",
       "metricsAria": "Custom sourcing capabilities",
@@ -509,7 +522,7 @@
       "kicker": "Sales contact",
       "title": "Talk to our export team.",
       "copy": "Send your product, destination, quantity, and timeline. Our sales team will review the enquiry and contact you soon.",
-      "cardAria": "Shoppingmart Exports sales contact",
+      "cardAria": "Shoppingmart Global sales contact",
       "primaryEmail": "Primary sales email",
       "cardCopy": "Use this address for quotation requests, buyer enquiries, supplier coordination, and shipment follow-up."
     },
@@ -522,6 +535,51 @@
       "orderCopy": "Quantity, destination market, delivery timeline, and preferred shipment size.",
       "contactTitle": "Contact",
       "contactCopy": "Company name, buyer contact, email, phone or WhatsApp, and preferred response time."
+    }
+  },
+  "discovery": {
+    "home": "Home",
+    "faq": "Buyer FAQ",
+    "sitemap": "Site map",
+    "breadcrumbs": "Breadcrumb navigation",
+    "explore": "Explore our sourcing services",
+    "intro": "Find product sourcing, export preparation, buyer answers, and contact information in one place.",
+    "faqIntro": "Practical answers before you request sourcing support from India.",
+    "faqTitle": "Questions about sourcing from India",
+    "faqCta": "Read the buyer FAQ",
+    "otherLanguages": "Browse in another language",
+    "next": "Discuss your sourcing requirements",
+    "nextCopy": "Share your product specifications, quantity, destination, and timeline so the team can review your enquiry.",
+    "notFound": "Page not found",
+    "notFoundCopy": "This address does not match a page on our site. Explore our services or contact the team for help.",
+    "backHome": "Back to home"
+  },
+  "faq": {
+    "items": {
+      "scope": {
+        "question": "What does Shoppingmart Global help buyers source?",
+        "answer": "Shoppingmart Global coordinates sourcing from India across consumer goods, food and staples, textiles, and custom home products. Support covers product discovery, supplier coordination, quality checkpoints, packing, and shipment preparation."
+      },
+      "quote": {
+        "question": "What information should I include in a sourcing enquiry?",
+        "answer": "Include the product category, specifications or reference images, approximate quantity, destination country, and timeline. Packaging, quality requirements, and preferred shipment size help the team review the request. Use the quote form or email the sales team."
+      },
+      "minimum": {
+        "question": "How do I find out the price, minimum order, and lead time?",
+        "answer": "Ask for a quotation for your specific product and quantity. Price, minimum order, and lead time need to be confirmed for the supplier, specifications, packaging, and destination before an order is agreed."
+      },
+      "custom": {
+        "question": "Can I request several products for a home project?",
+        "answer": "Custom sourcing covers coordinated enquiries for floors and surfaces, modular kitchens, doors, decor, prayer spaces, and outdoor living. Share room plans, finish preferences, quantities, destination, timeline, and budget direction so the team can review product grouping and shipment planning."
+      },
+      "documents": {
+        "question": "What should I prepare for export-readiness checks?",
+        "answer": "Share the product specifications, destination market, packaging and labelling needs, and any requested certification or origin information. Requirements depend on the product and destination; documentation and applicable checks should be confirmed for the shipment."
+      },
+      "shipping": {
+        "question": "Can I ask about samples or a mixed shipment?",
+        "answer": "The enquiry form includes samples or trial orders, pallet-level orders, container loads, and mixed product shipments. Select the option that fits your plans and describe the products and quantities. Availability and shipment arrangements are reviewed with the enquiry."
+      }
     }
   }
 }

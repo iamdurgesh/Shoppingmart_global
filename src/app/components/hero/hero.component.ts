@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import {
   afterNextRender,
   Component,
@@ -13,7 +14,7 @@ interface HeroMetric {
 
 @Component({
   selector: 'app-hero',
-  imports: [TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
 })
@@ -72,7 +73,7 @@ export class HeroComponent {
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
 
-    if (connection?.saveData) {
+    if (connection?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return false;
     }
 

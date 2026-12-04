@@ -1,0 +1,12 @@
+<main class="information-page" id="top">
+  <header class="information-hero">
+    <p class="section-kicker">404</p>
+    <h1>{{ 'discovery.notFound' | transloco }}</h1>
+    <p>{{ 'discovery.notFoundCopy' | transloco }}</p>
+  </header>
+  <nav class="information-body related-links" [attr.aria-label]="'discovery.explore' | transloco">
+    <a [routerLink]="'/' | localizedPath">{{ 'discovery.backHome' | transloco }}</a>
+    <a [routerLink]="'/sitemap' | localizedPath">{{ 'discovery.sitemap' | transloco }}</a>
+    <a [routerLink]="'/contact' | localizedPath">{{ 'nav.contact' | transloco }}</a>
+  </nav>
+</main>

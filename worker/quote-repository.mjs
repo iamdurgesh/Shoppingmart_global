@@ -1,4 +1,4 @@
-import { createQuoteReference, readLastInsertRowId } from "./quote-reference.mjs";
+import { createQuoteReference, createQuoteReferencePrefix, readLastInsertRowId } from "./quote-reference.mjs";
 
 export function buildStoredPayloadSummary(payload) {
   return {
@@ -14,7 +14,7 @@ export function buildStoredPayloadSummary(payload) {
 }
 
 export async function insertQuoteRequest(db, payload) {
-  const insertResult = await db
+  const insertStatement = db
     .prepare(
       `INSERT INTO quote_requests (
         request_id,
@@ -58,26 +58,22 @@ export async function insertQuoteRequest(db, payload) {
       null,
       JSON.stringify(buildStoredPayloadSummary(payload)),
       "pending",
-    )
-    .run();
-  const quoteNumber = readLastInsertRowId(insertResult);
+    );
+  const referencePrefix = createQuoteReferencePrefix(payload.submittedAt);
+  const finalizeStatement = db.prepare(
+    `UPDATE quote_requests
+     SET request_id = ? || printf('%06d', id),
+         payload_json = json_set(payload_json, '$.requestId', ? || printf('%06d', id)),
+         updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+     WHERE request_id = ?`,
+  ).bind(referencePrefix, referencePrefix, payload.requestId);
+
+  // D1 batches commit together, preventing a partially saved pending reference.
+  const [insertResult] = await db.batch([insertStatement, finalizeStatement]);
   const storedPayload = {
     ...payload,
-    requestId: createQuoteReference(payload.submittedAt, quoteNumber),
+    requestId: createQuoteReference(payload.submittedAt, readLastInsertRowId(insertResult)),
   };
-
-  await db
-    .prepare(
-      `UPDATE quote_requests
-       SET request_id = ?, payload_json = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
-       WHERE id = ?`,
-    )
-    .bind(
-      storedPayload.requestId,
-      JSON.stringify(buildStoredPayloadSummary(storedPayload)),
-      quoteNumber,
-    )
-    .run();
 
   return storedPayload;
 }

@@ -22,6 +22,10 @@ export class QuoteRequestStore {
   readonly isSubmitting = computed(() => this.statusState() === 'submitting');
 
   async submitDraft(draft: QuoteEnquiryDraft): Promise<QuoteSubmissionRecord> {
+    if (this.isSubmitting()) {
+      throw new Error('Quote request submission already in progress.');
+    }
+
     const payload = this.quoteEnquiryService.buildQuoteRequestPayload(draft);
 
     this.statusState.set('submitting');
@@ -42,7 +46,7 @@ export class QuoteRequestStore {
         status: response.status,
       };
 
-      this.quoteEnquiryService.markSubmissionSaved(draft, response.savedAt);
+      this.quoteEnquiryService.clearDraft();
       this.statusState.set('submitted');
 
       return record;

@@ -1,0 +1,17 @@
+<main class="information-page" id="top">
+  <header class="information-hero">
+    <p class="section-kicker">{{ 'discovery.sitemap' | transloco }}</p>
+    <h1>{{ 'discovery.explore' | transloco }}</h1>
+    <p>{{ 'discovery.intro' | transloco }}</p>
+  </header>
+  <nav class="information-body" [attr.aria-label]="'discovery.sitemap' | transloco">
+    <ul class="page-list">
+      @for (page of site.pages; track page.path) {
+        <li>
+          <h2><a [routerLink]="page.path | localizedPath">{{ page.labelKey | transloco }}</a></h2>
+          <p>{{ ('meta.' + page.key + '.description') | transloco }}</p>
+        </li>
+      }
+    </ul>
+  </nav>
+</main>

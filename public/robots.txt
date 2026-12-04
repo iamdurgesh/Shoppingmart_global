@@ -1,6 +1,15 @@
 User-agent: *
 Content-Signal: search=yes,ai-train=no
 Allow: /
+Disallow: /api/
+Disallow: /404
+
+# Search retrieval is allowed; model-training exclusions below remain in place.
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /404
 
 User-agent: Amazonbot
 Disallow: /
@@ -26,4 +35,4 @@ Disallow: /
 User-agent: meta-externalagent
 Disallow: /
 
-Sitemap: https://shoppingmartexports.com/sitemap.xml
+Sitemap: https://shoppingmartglobal.com/sitemap.xml

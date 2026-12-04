@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 export interface OptionItem<TValue extends string = string> {
   readonly value: TValue;
@@ -111,7 +112,7 @@ export interface QuoteSubmissionRecord {
 
 @Injectable({ providedIn: 'root' })
 export class QuoteEnquiryService {
-  readonly salesEmail = 'global.sales@shoppingmartexports.com';
+  readonly salesEmail = 'global.sales@shoppingmartglobal.com';
   readonly markets = MARKETS;
   readonly categories = CATEGORIES;
   readonly marketOptions = MARKET_OPTIONS;
@@ -119,8 +120,8 @@ export class QuoteEnquiryService {
   readonly volumeOptions = VOLUME_OPTIONS;
   readonly volumes = VOLUME_OPTIONS;
 
-  private readonly draftStorageKey = 'shoppingmart-exports.quote-enquiry.draft';
-  private readonly submissionStorageKey = 'shoppingmart-exports.quote-enquiry.queue';
+  private readonly draftStorageKey = 'shoppingmart-global.quote-enquiry.draft';
+  private readonly translocoService = inject(TranslocoService);
 
   createDefaultDraft(): QuoteEnquiryDraft {
     return {
@@ -150,7 +151,9 @@ export class QuoteEnquiryService {
 
     return {
       draft: this.sanitizeDraft(snapshot['draft']),
-      savedAt: this.readString(snapshot['savedAt']),
+      savedAt: typeof snapshot['savedAt'] === 'string' && Number.isFinite(Date.parse(snapshot['savedAt']))
+        ? snapshot['savedAt']
+        : null,
     };
   }
 
@@ -162,36 +165,6 @@ export class QuoteEnquiryService {
 
     this.writeJson(this.draftStorageKey, snapshot);
     return snapshot;
-  }
-
-  queueSubmission(draft: QuoteEnquiryDraft): QuoteSubmissionRecord {
-    const submittedAt = new Date().toISOString();
-    const payload = this.buildQuoteRequestPayload(draft, submittedAt);
-    const submission: QuoteSubmissionRecord = {
-      payload,
-      savedAt: submittedAt,
-      source: 'website-quote-form',
-      status: 'queued',
-    };
-
-    const queued = this.readQueuedSubmissions();
-    queued.push(submission);
-
-    // This boundary can later be swapped with an HTTP repository without changing the form component.
-    this.writeJson(this.submissionStorageKey, queued);
-    this.writeJson(this.draftStorageKey, {
-      draft: this.sanitizeDraft(draft),
-      savedAt: submission.savedAt,
-    } satisfies QuoteDraftSnapshot);
-
-    return submission;
-  }
-
-  markSubmissionSaved(draft: QuoteEnquiryDraft, savedAt: string): void {
-    this.writeJson(this.draftStorageKey, {
-      draft: this.sanitizeDraft(draft),
-      savedAt,
-    } satisfies QuoteDraftSnapshot);
   }
 
   clearDraft(): void {
@@ -234,79 +207,7 @@ export class QuoteEnquiryService {
         purpose: 'quotation-follow-up',
       },
       metadata: {
-        locale: globalThis.navigator?.language ?? 'en',
-      },
-    };
-  }
-
-  private readQueuedSubmissions(): QuoteSubmissionRecord[] {
-    const queued = this.readJson<unknown>(this.submissionStorageKey);
-
-    if (!Array.isArray(queued)) {
-      return [];
-    }
-
-    return queued
-      .filter((entry): entry is Record<string, unknown> => this.isRecord(entry))
-      .map((entry) => this.sanitizeSubmissionRecord(entry));
-  }
-
-  private sanitizeSubmissionRecord(entry: Record<string, unknown>): QuoteSubmissionRecord {
-    const savedAt = this.readString(entry['savedAt']) ?? new Date().toISOString();
-    const payload = this.isRecord(entry['payload'])
-      ? this.sanitizePayload(entry['payload'], savedAt)
-      : this.buildQuoteRequestPayload(this.sanitizeDraft(entry['enquiry']), savedAt);
-
-    return {
-      payload,
-      savedAt,
-      source: 'website-quote-form',
-      status: 'queued',
-    };
-  }
-
-  private sanitizePayload(value: Record<string, unknown>, fallbackSubmittedAt: string): QuoteRequestPayload {
-    const fallback = this.buildQuoteRequestPayload(this.createDefaultDraft(), fallbackSubmittedAt);
-    const contact = this.isRecord(value['contact']) ? value['contact'] : {};
-    const trade = this.isRecord(value['trade']) ? value['trade'] : {};
-    const shipmentSize = this.isRecord(trade['shipmentSize']) ? trade['shipmentSize'] : {};
-    const enquiry = this.isRecord(value['enquiry']) ? value['enquiry'] : {};
-    const consent = this.isRecord(value['consent']) ? value['consent'] : {};
-    const metadata = this.isRecord(value['metadata']) ? value['metadata'] : {};
-    const volume = this.readEnum(shipmentSize['code'], this.volumes.map((item) => item.value), fallback.trade.shipmentSize.code);
-
-    return {
-      requestId: this.readString(value['requestId']) ?? fallback.requestId,
-      schemaVersion: 'quote-request.v1',
-      submittedAt: this.readString(value['submittedAt']) ?? fallbackSubmittedAt,
-      source: 'website-quote-form',
-      status: 'queued',
-      contact: {
-        fullName: this.readString(contact['fullName']) ?? fallback.contact.fullName,
-        email: this.readString(contact['email']) ?? fallback.contact.email,
-        companyName: this.readNullableString(contact['companyName']),
-        preferredContact: this.readNullableString(contact['preferredContact']),
-      },
-      trade: {
-        destinationMarket: this.readEnum(trade['destinationMarket'], this.markets, fallback.trade.destinationMarket),
-        productCategory: this.readEnum(trade['productCategory'], this.categories, fallback.trade.productCategory),
-        shipmentSize: {
-          code: volume,
-          label: this.readString(shipmentSize['label']) ?? this.getShipmentSizeLabel(volume),
-        },
-      },
-      enquiry: {
-        message: this.readString(enquiry['message']) ?? fallback.enquiry.message,
-      },
-      consent: {
-        quotationFollowUpAccepted:
-          typeof consent['quotationFollowUpAccepted'] === 'boolean'
-            ? consent['quotationFollowUpAccepted']
-            : fallback.consent.quotationFollowUpAccepted,
-        purpose: 'quotation-follow-up',
-      },
-      metadata: {
-        locale: this.readString(metadata['locale']) ?? fallback.metadata.locale,
+        locale: this.translocoService.getActiveLang() || 'en',
       },
     };
   }
@@ -364,10 +265,6 @@ export class QuoteEnquiryService {
 
   private readString(value: unknown): string | null {
     return typeof value === 'string' ? value : null;
-  }
-
-  private readNullableString(value: unknown): string | null {
-    return typeof value === 'string' && value.trim() ? value : null;
   }
 
   private readBoolean(value: unknown): boolean | null {

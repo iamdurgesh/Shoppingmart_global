@@ -1,3 +1,4 @@
+import { LocalizedPathPipe } from '../../i18n/localized-path.pipe';
 import { afterNextRender, computed, Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators, type AbstractControl } from '@angular/forms';
@@ -29,13 +30,16 @@ interface ValidationMessage {
   readonly params?: Record<string, number>;
 }
 
-function noWhitespaceValidator(control: AbstractControl<string>): { whitespace: true } | null {
-  return control.value.trim().length > 0 ? null : { whitespace: true };
+function trimmedMinLength(requiredLength: number) {
+  return (control: AbstractControl<string>) => {
+    const actualLength = control.value.trim().length;
+    return actualLength >= requiredLength ? null : { minlength: { requiredLength, actualLength } };
+  };
 }
 
 @Component({
   selector: 'app-quote-form',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
+  imports: [LocalizedPathPipe, ReactiveFormsModule, RouterLink, TranslocoPipe],
   templateUrl: './quote-form.component.html',
   styleUrl: './quote-form.component.scss',
   providers: [QuoteRequestStore],
@@ -52,19 +56,21 @@ export class QuoteFormComponent {
   private readonly submittedRecord = signal<QuoteSubmissionRecord | null>(null);
   private readonly lastSavedAt = signal<string | null>(this.initialSnapshot.savedAt);
 
+  protected readonly markets = this.quoteEnquiryService.marketOptions;
+  protected readonly categories = this.quoteEnquiryService.categoryOptions;
   protected readonly volumes = this.quoteEnquiryService.volumeOptions;
   protected readonly isSubmitting = this.quoteRequestStore.isSubmitting;
   protected readonly submitError = this.quoteRequestStore.errorMessage;
 
   protected readonly quoteForm = this.formBuilder.group({
     name: this.formBuilder.control(this.initialSnapshot.draft.name, {
-      validators: [Validators.required, Validators.minLength(2), noWhitespaceValidator],
+      validators: [Validators.required, Validators.minLength(2), Validators.maxLength(120), trimmedMinLength(2)],
     }),
     email: this.formBuilder.control(this.initialSnapshot.draft.email, {
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.required, Validators.email, Validators.maxLength(160)],
     }),
-    company: this.formBuilder.control(this.initialSnapshot.draft.company),
-    contactDetails: this.formBuilder.control(this.initialSnapshot.draft.contactDetails),
+    company: this.formBuilder.control(this.initialSnapshot.draft.company, Validators.maxLength(160)),
+    contactDetails: this.formBuilder.control(this.initialSnapshot.draft.contactDetails, Validators.maxLength(160)),
     market: this.formBuilder.control(this.initialSnapshot.draft.market, {
       validators: [Validators.required],
     }),
@@ -75,7 +81,7 @@ export class QuoteFormComponent {
       validators: [Validators.required],
     }),
     message: this.formBuilder.control(this.initialSnapshot.draft.message, {
-      validators: [Validators.required, Validators.minLength(24), noWhitespaceValidator],
+      validators: [Validators.required, Validators.minLength(24), Validators.maxLength(4000), trimmedMinLength(24)],
     }),
     privacyAccepted: this.formBuilder.control(this.initialSnapshot.draft.privacyAccepted, {
       validators: [Validators.requiredTrue],
@@ -241,13 +247,13 @@ export class QuoteFormComponent {
     }
 
     try {
-      const submission = await this.quoteRequestStore.submitDraft(this.draftValue());
+      const submission = await this.quoteRequestStore.submitDraft(this.quoteForm.getRawValue());
       const nextDraft = this.quoteEnquiryService.createDefaultDraft();
 
       this.submittedRecord.set(submission);
       this.lastSavedAt.set(submission.savedAt);
       this.quoteEnquiryService.clearDraft();
-      this.quoteForm.reset(nextDraft, { emitEvent: false });
+      this.quoteForm.reset(nextDraft);
       this.quoteForm.markAsPristine();
       this.quoteForm.markAsUntouched();
     } catch {
@@ -285,6 +291,10 @@ export class QuoteFormComponent {
         key: 'quote.errors.minlength',
         params: { requiredLength },
       };
+    }
+
+    if (control.hasError('maxlength')) {
+      return { key: 'quote.errors.maxlength', params: { requiredLength: control.getError('maxlength')['requiredLength'] } };
     }
 
     return { key: 'quote.errors.review' };
