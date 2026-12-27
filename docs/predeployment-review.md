@@ -1,5 +1,10 @@
 # Predeployment review — 1 December 2026
 
+For the latest checked dependency state and code findings, see the
+[16 December security review](security-review-2026-12-16.md). The results below
+describe the earlier review snapshot. Its dependency, retry and timeout findings
+are now remediated locally; see [required migration and release order](quotation-delivery.md).
+
 **Code Red: production release approval remains pending.** Local code, build,
 SEO, and HTTP checks passed, but the dependency advisory audit, interactive
 browser checks, and live domain/email configuration remain unverified. No
@@ -137,5 +142,5 @@ baseline. The runtime Worker still uses its configured Cloudflare environment.
 
 Reproduce the local gate using `npm run check`. For HTTP checks, run
 `npm run preview` and then `npm run test:preview` against localhost. `npm run deploy`
-runs the code gate, but does not verify the open infrastructure, advisory or
-browser requirements above.
+now runs the advisory audit and code gate, but does not verify the open
+infrastructure or browser requirements above.

@@ -122,6 +122,39 @@ export class QuoteEnquiryService {
 
   private readonly draftStorageKey = 'shoppingmart-global.quote-enquiry.draft';
   private readonly translocoService = inject(TranslocoService);
+  private readonly submissionStorageKey = 'shoppingmart-global.quote-enquiry.submission';
+  private pendingSubmission: { key: string; fingerprint: string } | null = null;
+
+  async prepareQuoteRequestPayload(draft: QuoteEnquiryDraft): Promise<QuoteRequestPayload> {
+    const payload = this.buildQuoteRequestPayload(draft);
+    const content = JSON.stringify([payload.contact, payload.trade, payload.enquiry, payload.consent, payload.metadata]);
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(content));
+    const fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    const saved = this.readJson<unknown>(this.submissionStorageKey) ?? this.pendingSubmission;
+    const previous = this.isRecord(saved) && saved['fingerprint'] === fingerprint &&
+      typeof saved['key'] === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(saved['key'])
+      ? saved['key'] : null;
+    const key = previous ?? payload.requestId;
+    this.pendingSubmission = { key, fingerprint };
+    this.writeJson(this.submissionStorageKey, this.pendingSubmission);
+    return { ...payload, requestId: key };
+  }
+
+  forgetSubmission(key: string): void {
+    const saved = this.readJson<unknown>(this.submissionStorageKey);
+    if (this.isRecord(saved) && saved['key'] === key) {
+      try { globalThis.localStorage?.removeItem(this.submissionStorageKey); } catch { /* Storage may be disabled. */ }
+    }
+    if (this.pendingSubmission?.key === key) this.pendingSubmission = null;
+  }
+
+  completeSubmission(key: string, draft: QuoteEnquiryDraft): void {
+    this.forgetSubmission(key);
+    // A response from an older form must not remove a newer saved draft.
+    if (JSON.stringify(this.loadDraftSnapshot().draft) === JSON.stringify(this.sanitizeDraft(draft))) {
+      this.clearDraft();
+    }
+  }
 
   createDefaultDraft(): QuoteEnquiryDraft {
     return {
@@ -238,7 +271,7 @@ export class QuoteEnquiryService {
   }
 
   private createRequestId(): string {
-    return globalThis.crypto?.randomUUID?.() ?? `quote_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    return crypto.randomUUID();
   }
 
   private nullIfEmpty(value: string): string | null {

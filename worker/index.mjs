@@ -2,6 +2,7 @@ import site from "../src/app/seo/site.config.json" with { type: "json" };
 import { withHeaders } from "./http.mjs";
 import { handleQuoteRequest } from "./quote-route.mjs";
 import { deleteExpiredQuoteRequests } from "./quote-repository.mjs";
+import { retryQuoteNotifications } from "./quote-notifications.mjs";
 
 const CANONICAL_HOST = new URL(site.origin).hostname;
 const PUBLIC_ROUTES = new Set(site.languages.flatMap(language => site.pages.map(page =>
@@ -50,7 +51,7 @@ function getRetentionDays(value) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, context) {
     const requestUrl = new URL(request.url);
     const canonicalRedirect = getCanonicalRedirect(requestUrl);
 
@@ -59,7 +60,7 @@ export default {
     }
 
     if (requestUrl.pathname === "/api/quote-requests") {
-      return handleQuoteRequest(request, env);
+      return handleQuoteRequest(request, env, context);
     }
 
     let response = await fetchAsset(env, request, requestUrl.pathname);
@@ -75,7 +76,13 @@ export default {
 
     return withHeaders(response, request, requestUrl.pathname);
   },
-  scheduled(_controller, env, context) {
+  scheduled(controller, env, context) {
+    if (controller.cron === "*/5 * * * *") {
+      context.waitUntil(retryQuoteNotifications(env).catch(() => {
+        console.error("quote.notification_retry_job_failed");
+      }));
+      return;
+    }
     const retentionDays = getRetentionDays(env.QUOTE_RETENTION_DAYS);
 
     context.waitUntil(

@@ -48,6 +48,11 @@ function buildQuoteNotificationEmail(payload) {
   };
 }
 
+export function isQuoteNotificationConfigured(env) {
+  return Boolean(readBoundedString(env.RESEND_API_KEY, 512) &&
+    readBoundedString(env.QUOTE_NOTIFICATION_FROM, 320) && readBoundedString(env.QUOTE_NOTIFICATION_TO, 320));
+}
+
 export async function sendQuoteNotification(env, payload) {
   const apiKey = readBoundedString(env.RESEND_API_KEY, 512);
   const from = readBoundedString(env.QUOTE_NOTIFICATION_FROM, 320);
@@ -82,5 +87,7 @@ export async function sendQuoteNotification(env, payload) {
     signal: AbortSignal.timeout(10_000),
   });
 
-  return response.ok ? "sent" : "failed";
+  await response.body?.cancel();
+  if (response.ok) return "sent";
+  return response.status >= 500 || [408, 409, 429].includes(response.status) ? "failed" : "rejected";
 }

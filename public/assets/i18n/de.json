@@ -234,7 +234,9 @@
       "minlength": "Verwenden Sie mindestens {{ requiredLength }} Zeichen.",
       "maxlength": "Verwenden Sie höchstens {{requiredLength}} Zeichen.",
       "review": "Bitte prüfen Sie dieses Feld.",
-      "submitFailed": "Ihre Anfrage konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt."
+      "submitFailed": "Ihre Anfrage konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt.",
+      "submitTimeout": "Der Eingang konnte nicht rechtzeitig bestätigt werden. Versuchen Sie es mit unverändertem Formular erneut, um Ihre bestehende Anfrage zu prüfen.",
+      "submissionConflict": "Diese Übermittlung konnte Ihrem Formular nicht zugeordnet werden. Prüfen Sie Ihre Angaben und senden Sie es erneut."
     }
   },
   "footer": {

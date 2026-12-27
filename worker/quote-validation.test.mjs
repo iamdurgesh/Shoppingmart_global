@@ -50,3 +50,20 @@ test("cancels and releases oversized streamed bodies without trusting Content-Le
   assert.equal(canceled, true);
   assert.equal(request.body.locked, false);
 });
+
+test('accepts each supported trade choice and rejects supplied invalid values', () => {
+  const options = {
+    destinationMarket: ['European Union', 'United Kingdom', 'Middle East', 'North America', 'Other market'],
+    productCategory: ['Consumer Goods', 'Food and Staples', 'Textiles', 'Custom Sourcing'],
+    shipmentSize: ['sample', 'pallet', 'container', 'mixed'],
+  };
+  for (const [field, allowed] of Object.entries(options)) {
+    for (const value of [...allowed, 'INVALID', '', null, 1, {}, []]) {
+      const trade = { [field]: field === 'shipmentSize' ? { code: value } : value };
+      const result = normalizeQuotePayload({ ...validQuoteInput(), trade });
+      if (allowed.includes(value)) assert.equal(result.errors, undefined);
+      else assert.ok(result.errors.includes(field));
+    }
+  }
+  assert.equal(normalizeQuotePayload(validQuoteInput()).payload.trade.shipmentSize.code, 'sample');
+});

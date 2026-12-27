@@ -125,6 +125,21 @@ export function normalizeQuotePayload(input) {
     }
   }
 
+  if (payload.trade !== undefined && (!payload.trade || typeof payload.trade !== "object" || Array.isArray(payload.trade))) {
+    errors.push("trade");
+  }
+  for (const [field, value, allowed] of [
+    ["destinationMarket", trade.destinationMarket, ALLOWED_MARKETS],
+    ["productCategory", trade.productCategory, ALLOWED_CATEGORIES],
+    ["shipmentSize", shipmentSize.code, new Set(Object.keys(SHIPMENT_LABELS))],
+  ]) {
+    if (value !== undefined && !allowed.has(value)) errors.push(field);
+  }
+  if (trade.shipmentSize !== undefined &&
+      (!trade.shipmentSize || typeof trade.shipmentSize !== "object" || Array.isArray(trade.shipmentSize))) {
+    errors.push("shipmentSize");
+  }
+
   if (consent.quotationFollowUpAccepted !== true) {
     errors.push("consent");
   }

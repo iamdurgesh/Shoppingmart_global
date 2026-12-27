@@ -1,6 +1,7 @@
 import { jsonResponse } from "./http.mjs";
-import { sendQuoteNotification } from "./quote-email.mjs";
-import { insertQuoteRequest, updateQuoteNotificationStatus } from "./quote-repository.mjs";
+import { deliverQuoteNotification } from "./quote-notifications.mjs";
+import { readSubmissionKey, SubmissionConflictError } from "./quote-idempotency.mjs";
+import { insertQuoteRequest } from "./quote-repository.mjs";
 import { normalizeQuotePayload, parseJsonRequest } from "./quote-validation.mjs";
 
 const ALLOWED_ORIGINS = new Set([
@@ -23,7 +24,7 @@ async function isWithinRateLimit(request, env) {
   return env.QUOTE_RATE_LIMITER.limit({ key: clientAddress });
 }
 
-export async function handleQuoteRequest(request, env) {
+export async function handleQuoteRequest(request, env, context) {
   if (request.method === "OPTIONS") {
     return jsonResponse(request, {}, { status: 204 });
   }
@@ -67,24 +68,28 @@ export async function handleQuoteRequest(request, env) {
     return jsonResponse(request, { error: "validation_failed", fields: normalized.errors }, { status: 422 });
   }
 
+  const submissionKey = readSubmissionKey(request);
+  if (!submissionKey) {
+    return jsonResponse(request, { error: "invalid_submission_key" }, { status: 400 });
+  }
+
   let storedPayload;
 
   try {
-    storedPayload = await insertQuoteRequest(env.QUOTE_DB, normalized.payload);
-  } catch {
+    storedPayload = await insertQuoteRequest(env.QUOTE_DB, normalized.payload, submissionKey);
+  } catch (error) {
+    if (error instanceof SubmissionConflictError) {
+      return jsonResponse(request, { error: "submission_key_reused" }, { status: 409 });
+    }
     console.error("quote.database_write_failed");
     return jsonResponse(request, { error: "database_write_failed" }, { status: 500 });
   }
 
-  const notificationStatus = await sendQuoteNotification(env, storedPayload).catch(() => "failed");
-
-  if (notificationStatus !== "sent") {
-    console.error(`quote.notification_${notificationStatus}`);
-  }
-
-  await updateQuoteNotificationStatus(env.QUOTE_DB, storedPayload.requestId, notificationStatus).catch(() => {
-    console.error("quote.notification_status_update_failed");
+  const notification = deliverQuoteNotification(env, storedPayload.requestId).catch(() => {
+    console.error("quote.notification_processing_failed");
   });
+  if (context?.waitUntil) context.waitUntil(notification);
+  else await notification;
 
   return jsonResponse(
     request,
@@ -93,6 +98,6 @@ export async function handleQuoteRequest(request, env) {
       savedAt: storedPayload.submittedAt,
       status: storedPayload.status,
     },
-    { status: 201 },
+    { status: storedPayload.replayed ? 200 : 201 },
   );
 }

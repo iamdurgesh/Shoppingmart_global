@@ -5,11 +5,13 @@ import { signal } from '@angular/core';
 import { TestBed, TestComponentRenderer } from '@angular/core/testing';
 import { ServerModule, platformServer } from '@angular/platform-server';
 import { TranslocoService } from '@jsverse/transloco';
-import { Subject } from 'rxjs';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Subject, TimeoutError } from 'rxjs';
 import { QuoteFormComponent } from '../src/app/components/quote-form/quote-form.component';
 import { QuoteRequestStore } from '../src/app/components/quote-form/quote-request.store';
 import { QuoteEnquiryService, type QuoteEnquiryDraft } from '../src/app/services/quote-enquiry.service';
-import { QuoteRequestApiService, type QuoteRequestResponse } from '../src/app/services/quote-request-api.service';
+import { QuoteRequestApiService, QUOTE_REQUEST_TIMEOUT_MS, type QuoteRequestResponse } from '../src/app/services/quote-request-api.service';
 
 TestBed.initTestEnvironment(ServerModule, platformServer());
 
@@ -25,8 +27,11 @@ let captured: QuoteEnquiryDraft | undefined;
 let submissions = 0;
 const submitting = signal(false);
 let apiResponse: Subject<QuoteRequestResponse>;
+let apiRequested: Promise<void>;
+let signalApiRequested: () => void;
 
 beforeEach(() => {
+  apiRequested = new Promise(resolve => { signalApiRequested = resolve; });
   storage.clear();
   captured = undefined;
   submissions = 0;
@@ -40,7 +45,7 @@ beforeEach(() => {
   TestBed.configureTestingModule({ providers: [
     // These tests exercise form logic without mounting a browser DOM.
     { provide: TestComponentRenderer, useValue: { removeAllRootElements() {} } },
-    { provide: QuoteRequestApiService, useValue: { submitQuoteRequest: () => apiResponse } },
+    { provide: QuoteRequestApiService, useValue: { submitQuoteRequest: () => { signalApiRequested(); return apiResponse; } } },
     { provide: TranslocoService, useValue: {
       getActiveLang: () => 'fr',
       langChanges$: new Subject<string>(),
@@ -121,6 +126,7 @@ test('the real store clears successful drafts and rejects concurrent requests', 
   const store = TestBed.runInInjectionContext(() => new QuoteRequestStore());
   const pending = store.submitDraft(draft);
   await assert.rejects(store.submitDraft(draft), /already in progress/);
+  await apiRequested;
   apiResponse.next({ requestId: 'SMG-TEST', savedAt: new Date().toISOString(), status: 'queued' });
   const result = await pending;
   assert.equal(result.payload.requestId, 'SMG-TEST');
@@ -133,9 +139,95 @@ test('the real store preserves drafts on failure without exposing server details
   service.persistDraft(service.createDefaultDraft());
   const store = TestBed.runInInjectionContext(() => new QuoteRequestStore());
   const pending = store.submitDraft(service.createDefaultDraft());
+  await apiRequested;
   apiResponse.error(new Error('private-server-detail'));
   await assert.rejects(pending, /^Error: Quote request submission failed\.$/);
   assert.equal(store.errorMessage(), 'quote.errors.submitFailed');
-  assert.equal(storage.size, 1);
+  assert.equal(storage.size, 2);
   assert.equal(store.isSubmitting(), false);
+});
+
+test('unchanged drafts keep their submission key across retries and service recreation', async () => {
+  const service = TestBed.inject(QuoteEnquiryService);
+  const draft = { ...service.createDefaultDraft(), name: 'Buyer', email: 'buyer@example.com' };
+  const first = await service.prepareQuoteRequestPayload(draft);
+  assert.equal((await service.prepareQuoteRequestPayload(draft)).requestId, first.requestId);
+  const recreated = TestBed.runInInjectionContext(() => new QuoteEnquiryService());
+  assert.equal((await recreated.prepareQuoteRequestPayload(draft)).requestId, first.requestId);
+  const pending = JSON.parse(storage.get('shoppingmart-global.quote-enquiry.submission')!);
+  assert.deepEqual(Object.keys(pending).sort(), ['fingerprint', 'key']);
+  assert.match(pending.fingerprint, /^[a-f0-9]{64}$/);
+  const changed = await recreated.prepareQuoteRequestPayload({ ...draft, message: 'A different quotation.' });
+  assert.notEqual(changed.requestId, first.requestId);
+});
+
+test('storage failures retain retry identity in memory and do not break submission', async () => {
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('blocked'); } });
+  const service = TestBed.inject(QuoteEnquiryService);
+  const draft = service.createDefaultDraft();
+  const first = await service.prepareQuoteRequestPayload(draft);
+  assert.equal((await service.prepareQuoteRequestPayload(draft)).requestId, first.requestId);
+  service.completeSubmission(first.requestId, draft);
+  assert.notEqual((await service.prepareQuoteRequestPayload(draft)).requestId, first.requestId);
+});
+
+test('late success preserves a newer draft and its pending submission key', async () => {
+  const service = TestBed.inject(QuoteEnquiryService);
+  const older = { ...service.createDefaultDraft(), name: 'Older Buyer' };
+  const newer = { ...older, name: 'Newer Buyer' };
+  const oldPayload = await service.prepareQuoteRequestPayload(older);
+  service.persistDraft(newer);
+  const newPayload = await service.prepareQuoteRequestPayload(newer);
+  service.completeSubmission(oldPayload.requestId, older);
+  assert.deepEqual(service.loadDraftSnapshot().draft, newer);
+  assert.equal((await service.prepareQuoteRequestPayload(newer)).requestId, newPayload.requestId);
+});
+
+test('timeout releases submitting state and preserves the original key for an unchanged retry', async () => {
+  const service = TestBed.inject(QuoteEnquiryService);
+  const draft = service.createDefaultDraft();
+  const original = await service.prepareQuoteRequestPayload(draft);
+  const store = TestBed.runInInjectionContext(() => new QuoteRequestStore());
+  const pending = store.submitDraft(draft);
+  await apiRequested;
+  apiResponse.error(new TimeoutError());
+  await assert.rejects(pending, /submission failed/);
+  assert.equal(store.errorMessage(), 'quote.errors.submitTimeout');
+  assert.equal(store.isSubmitting(), false);
+  assert.deepEqual(service.loadDraftSnapshot().draft, draft);
+  assert.equal((await service.prepareQuoteRequestPayload(draft)).requestId, original.requestId);
+});
+
+test('a rejected key conflict permits a fresh submission without losing the draft', async () => {
+  const service = TestBed.inject(QuoteEnquiryService);
+  const draft = service.createDefaultDraft();
+  const original = await service.prepareQuoteRequestPayload(draft);
+  const store = TestBed.runInInjectionContext(() => new QuoteRequestStore());
+  const pending = store.submitDraft(draft);
+  await apiRequested;
+  apiResponse.error(new HttpErrorResponse({ status: 409, error: { error: 'submission_key_reused' } }));
+  await assert.rejects(pending, /submission failed/);
+  assert.equal(store.errorMessage(), 'quote.errors.submissionConflict');
+  assert.equal(store.isSubmitting(), false);
+  assert.notEqual((await service.prepareQuoteRequestPayload(draft)).requestId, original.requestId);
+  assert.deepEqual(service.loadDraftSnapshot().draft, draft);
+});
+
+test('the HTTP client sends the submission key and cancels a stalled request at its deadline', async () => {
+  TestBed.configureTestingModule({ providers: [
+    provideHttpClient(), provideHttpClientTesting(),
+    { provide: QUOTE_REQUEST_TIMEOUT_MS, useValue: 10 },
+  ] });
+  TestBed.overrideProvider(QuoteRequestApiService, { useFactory: () => new QuoteRequestApiService() });
+  const api = TestBed.inject(QuoteRequestApiService);
+  const http = TestBed.inject(HttpTestingController);
+  const service = TestBed.inject(QuoteEnquiryService);
+  const payload = await service.prepareQuoteRequestPayload(service.createDefaultDraft());
+  const completion = new Promise(resolve => api.submitQuoteRequest(payload).subscribe({ error: resolve }));
+  const request = http.expectOne('/api/quote-requests');
+  assert.equal(request.request.headers.get('Idempotency-Key'), payload.requestId);
+  assert.equal(request.request.method, 'POST');
+  assert.ok(await completion instanceof TimeoutError);
+  assert.equal(request.cancelled, true);
+  http.verify();
 });

@@ -234,7 +234,9 @@
       "minlength": "Utilisez au moins {{ requiredLength }} caractères.",
       "maxlength": "Utilisez au maximum {{requiredLength}} caractères.",
       "review": "Veuillez vérifier ce champ.",
-      "submitFailed": "Nous n'avons pas pu enregistrer votre demande. Veuillez réessayer ou nous contacter directement."
+      "submitFailed": "Nous n'avons pas pu enregistrer votre demande. Veuillez réessayer ou nous contacter directement.",
+      "submitTimeout": "Nous n’avons pas pu confirmer la réception à temps. Réessayez sans modifier le formulaire pour vérifier votre demande existante.",
+      "submissionConflict": "Cet envoi n’a pas pu être associé à votre formulaire. Vérifiez vos informations et envoyez-le à nouveau."
     }
   },
   "footer": {
