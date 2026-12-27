@@ -1,4 +1,5 @@
-import { createQuoteReference, createQuoteReferencePrefix, readLastInsertRowId } from "./quote-reference.mjs";
+import { createQuoteReferencePrefix } from "./quote-reference.mjs";
+import { hashSubmission, SubmissionConflictError } from "./quote-idempotency.mjs";
 
 export function buildStoredPayloadSummary(payload) {
   return {
@@ -13,7 +14,8 @@ export function buildStoredPayloadSummary(payload) {
   };
 }
 
-export async function insertQuoteRequest(db, payload) {
+export async function insertQuoteRequest(db, payload, submissionKey = payload.requestId) {
+  const { keyHash, payloadHash } = await hashSubmission(submissionKey, payload);
   const insertStatement = db
     .prepare(
       `INSERT INTO quote_requests (
@@ -35,8 +37,9 @@ export async function insertQuoteRequest(db, payload) {
         locale,
         user_agent,
         payload_json,
-        notification_status
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        notification_status, submission_key_hash, submission_payload_hash
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(submission_key_hash) DO NOTHING`,
     )
     .bind(
       payload.requestId,
@@ -57,7 +60,7 @@ export async function insertQuoteRequest(db, payload) {
       payload.metadata.locale,
       null,
       JSON.stringify(buildStoredPayloadSummary(payload)),
-      "pending",
+      "pending", keyHash, payloadHash,
     );
   const referencePrefix = createQuoteReferencePrefix(payload.submittedAt);
   const finalizeStatement = db.prepare(
@@ -68,25 +71,22 @@ export async function insertQuoteRequest(db, payload) {
      WHERE request_id = ?`,
   ).bind(referencePrefix, referencePrefix, payload.requestId);
 
-  // D1 batches commit together, preventing a partially saved pending reference.
-  const [insertResult] = await db.batch([insertStatement, finalizeStatement]);
-  const storedPayload = {
+  const receiptStatement = db.prepare(
+    `SELECT request_id, submitted_at, status, submission_payload_hash
+     FROM quote_requests WHERE submission_key_hash = ?`,
+  ).bind(keyHash);
+  // A unique key and a transactional batch also protect simultaneous retries.
+  const [insertResult, , receiptResult] = await db.batch([insertStatement, finalizeStatement, receiptStatement]);
+  const receipt = receiptResult.results[0];
+  if (!receipt) throw new Error("missing_submission_receipt");
+  if (receipt.submission_payload_hash !== payloadHash) throw new SubmissionConflictError();
+  return {
     ...payload,
-    requestId: createQuoteReference(payload.submittedAt, readLastInsertRowId(insertResult)),
+    requestId: receipt.request_id,
+    submittedAt: receipt.submitted_at,
+    status: receipt.status,
+    replayed: insertResult.meta.changes === 0,
   };
-
-  return storedPayload;
-}
-
-export async function updateQuoteNotificationStatus(db, requestId, notificationStatus) {
-  await db
-    .prepare(
-      `UPDATE quote_requests
-       SET notification_status = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
-       WHERE request_id = ?`,
-    )
-    .bind(notificationStatus, requestId)
-    .run();
 }
 
 export async function deleteExpiredQuoteRequests(db, retentionDays) {

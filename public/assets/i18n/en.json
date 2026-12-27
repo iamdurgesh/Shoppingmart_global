@@ -234,7 +234,9 @@
       "minlength": "Use at least {{ requiredLength }} characters.",
       "maxlength": "Use no more than {{requiredLength}} characters.",
       "review": "Please review this field.",
-      "submitFailed": "We could not save your request. Please try again or contact us directly."
+      "submitFailed": "We could not save your request. Please try again or contact us directly.",
+      "submitTimeout": "We could not confirm receipt in time. Retry without changing the form to check your existing request.",
+      "submissionConflict": "This submission could not be matched to your form. Review your details and submit again."
     }
   },
   "footer": {

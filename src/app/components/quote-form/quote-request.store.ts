@@ -1,5 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { firstValueFrom, TimeoutError } from 'rxjs';
 
 import {
   QuoteEnquiryService,
@@ -26,12 +27,14 @@ export class QuoteRequestStore {
       throw new Error('Quote request submission already in progress.');
     }
 
-    const payload = this.quoteEnquiryService.buildQuoteRequestPayload(draft);
-
     this.statusState.set('submitting');
     this.errorMessageState.set(null);
 
+    let submissionKey: string | undefined;
     try {
+      this.quoteEnquiryService.persistDraft(draft);
+      const payload = await this.quoteEnquiryService.prepareQuoteRequestPayload(draft);
+      submissionKey = payload.requestId;
       const response = await firstValueFrom(this.quoteRequestApiService.submitQuoteRequest(payload));
       const submittedPayload = {
         ...payload,
@@ -46,13 +49,16 @@ export class QuoteRequestStore {
         status: response.status,
       };
 
-      this.quoteEnquiryService.clearDraft();
+      this.quoteEnquiryService.completeSubmission(payload.requestId, draft);
       this.statusState.set('submitted');
 
       return record;
-    } catch {
+    } catch (error) {
+      const conflict = error instanceof HttpErrorResponse && error.status === 409 && error.error?.error === 'submission_key_reused';
+      if (conflict && submissionKey) this.quoteEnquiryService.forgetSubmission(submissionKey);
       this.statusState.set('failed');
-      this.errorMessageState.set('quote.errors.submitFailed');
+      this.errorMessageState.set(error instanceof TimeoutError ? 'quote.errors.submitTimeout' :
+        conflict ? 'quote.errors.submissionConflict' : 'quote.errors.submitFailed');
       throw new Error('Quote request submission failed.');
     }
   }

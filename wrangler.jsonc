@@ -12,12 +12,12 @@
   },
   "routes": [
     {
-      "pattern": "shoppingmartglobal.com/*",
-      "zone_name": "shoppingmartglobal.com"
+      "pattern": "shoppingmartglobal.com",
+      "custom_domain": true
     },
     {
-      "pattern": "www.shoppingmartglobal.com/*",
-      "zone_name": "shoppingmartglobal.com"
+      "pattern": "www.shoppingmartglobal.com",
+      "custom_domain": true
     }
   ],
   "d1_databases": [
@@ -44,6 +44,7 @@
   },
   "triggers": {
     "crons": [
+      "*/5 * * * *",
       "17 2 * * *"
     ]
   },

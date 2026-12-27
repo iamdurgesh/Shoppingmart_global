@@ -252,7 +252,6 @@ export class QuoteFormComponent {
 
       this.submittedRecord.set(submission);
       this.lastSavedAt.set(submission.savedAt);
-      this.quoteEnquiryService.clearDraft();
       this.quoteForm.reset(nextDraft);
       this.quoteForm.markAsPristine();
       this.quoteForm.markAsUntouched();
