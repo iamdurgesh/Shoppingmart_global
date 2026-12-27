@@ -134,3 +134,20 @@ test('notification cron dispatches durable work without running retention', asyn
   await Promise.all(tasks);
   assert.equal(row().notification_status, 'sent');
 });
+
+test('old Worker writes after migration remain for review without automatic delivery', async (t) => {
+  const { env, sqlite, payload, row } = await setup(t);
+  const sends = t.mock.method(globalThis, 'fetch', async () => new Response('{}'));
+  // The previous Worker can still accept enquiries between migration and release.
+  sqlite.exec("UPDATE quote_requests SET submission_key_hash = NULL, submission_payload_hash = NULL, notification_status = 'not_configured'");
+  await deliverQuoteNotification(env, payload.requestId);
+  assert.equal(sends.mock.callCount(), 0);
+  await retryQuoteNotifications(env);
+  assert.equal(row().notification_status, 'review_required');
+  assert.equal(row().notification_attempts, 0);
+  // Even a late status update from that old Worker must not make it retryable.
+  sqlite.exec("UPDATE quote_requests SET notification_status = 'failed'");
+  await retryQuoteNotifications(env);
+  assert.equal(row().notification_status, 'review_required');
+  assert.equal(sends.mock.callCount(), 0);
+});

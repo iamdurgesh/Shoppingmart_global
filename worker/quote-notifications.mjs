@@ -27,7 +27,7 @@ export async function deliverQuoteNotification(env, requestId, now = Date.now())
      SET notification_status = 'sending', notification_attempts = notification_attempts + 1,
          notification_first_attempt_at = COALESCE(notification_first_attempt_at, ?),
          notification_lease_until = ?, notification_lease_token = ?
-     WHERE request_id = ? AND notification_attempts < ?
+     WHERE request_id = ? AND submission_key_hash IS NOT NULL AND notification_attempts < ?
        AND (notification_first_attempt_at IS NULL OR notification_first_attempt_at > ?)
        AND ((notification_status IN ('pending', 'failed', 'not_configured') AND notification_next_attempt_at <= ?)
          OR (notification_status = 'sending' AND notification_lease_until <= ?))
@@ -60,7 +60,7 @@ export async function retryQuoteNotifications(env, now = Date.now()) {
        notification_lease_token = NULL, notification_lease_until = NULL
      WHERE notification_status IN ('pending', 'failed', 'not_configured', 'sending')
        AND (notification_lease_until IS NULL OR notification_lease_until <= ?)
-       AND (notification_attempts >= ? OR notification_first_attempt_at <= ?)`,
+       AND (submission_key_hash IS NULL OR notification_attempts >= ? OR notification_first_attempt_at <= ?)`,
   ).bind(now, MAX_NOTIFICATION_ATTEMPTS, now - NOTIFICATION_RETRY_WINDOW_MS).run();
   if (expired.meta.changes) console.error('quote.notification_review_required', { count: expired.meta.changes });
 
@@ -70,8 +70,9 @@ export async function retryQuoteNotifications(env, now = Date.now()) {
   }
   const due = await env.QUOTE_DB.prepare(
     `SELECT request_id FROM quote_requests
-     WHERE (notification_status IN ('pending', 'failed', 'not_configured') AND notification_next_attempt_at <= ?)
-        OR (notification_status = 'sending' AND notification_lease_until <= ?)
+     WHERE submission_key_hash IS NOT NULL
+       AND ((notification_status IN ('pending', 'failed', 'not_configured') AND notification_next_attempt_at <= ?)
+        OR (notification_status = 'sending' AND notification_lease_until <= ?))
      ORDER BY notification_next_attempt_at, id LIMIT 20`,
   ).bind(now, now).all();
   for (const row of due.results) {
